@@ -1,5 +1,7 @@
 # Existence, stability and the role of time
 
+**Review update.** [Compactness and open mass intervals](COMPACTNESS_REVIEW.md) and [uncut high-regularity dynamics](CONTINUUM_REVIEW.md) extend the argument below. See [the gate inventory](INVENTORY.md) for the current scope.
+
 All claims below use dimensionless A6 as defined in [the derivation](A6_FOUNDATIONAL_DERIVATION.md). The record-mass argument below is a proposed analytic refinement of LHC #14 Theorems 1–3. It requires neither a lattice nor an assumption of binding at every mass.
 
 ## Static bound and sharp dilute threshold
@@ -47,4 +49,3 @@ $$
 A negative value supplies a negative wave Hessian direction. A positive value alone is insufficient. Linearization requires the full real Hessian with symmetries removed, or the charge-constrained rotating problem including gyroscopic terms. No conclusion about an individual winding state follows from the first-crossing theorem.
 
 Mass #34 reports seven of twelve stable under its earlier discrete criteria, then stable 17 and 23 and unresolved 13 in the full-action extension. The reported geometric ratio 0.74875 and total energy ratio 1.32919 even order the pair differently. Both tested inertia tensors are anisotropic. The approximate relation $H_n-nK_0\simeq\pi B_0\mu_n$ requires a background subtraction and a dimensional conversion. It supplies no isolated rest-energy theorem. Later moving stability edges and islands require separate converged receipts. No extremum found in a parameter scan is used here as a universal bound.
-

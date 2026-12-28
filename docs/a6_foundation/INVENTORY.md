@@ -1,6 +1,23 @@
 # A6 theorem and obstruction inventory
 
-**C. NOT CLOSED** for the foundational route. There is a consistent restricted construction with an explicit temporal choice and Fourier cutoff. The early principles leave the constitutive law undetermined. The full uncut dynamics, selection of time law and physical stability of the reported winding states remain separate questions.
+**C. NOT CLOSED** for the foundational route. There is a consistent restricted construction with an explicit temporal choice and Fourier cutoff. The early principles leave the constitutive law undetermined. The uncut high-regularity argument below leaves global continuation, physical selection of a clock and the stability of individual winding states unresolved.
+
+## Reconciliation review
+
+PROVED denotes an analytical argument in this branch. Independent review and Lean verification of the new arguments are pending. For G2 and G6 the question is whether the common premises logically force a unique choice. G4 asks for a general uncut energy-space theory.
+
+| Gate | Verdict | Precise scope |
+|---|---|---|
+| G1 Static foundational derivation | PROVED | P09 Definitions 3.1, 3.2 and 4.1 imply static A6 exactly. The earlier principles alone do not. |
+| G2 Constitutive-law uniqueness | REFUTED | [Response counterfamilies](SELECTION_AND_RECONCILIATION.md) preserve the stated shared constraints. The affine inverse premise suffices. |
+| G3 Localized minimizer existence | PROVED | [Compactness review](COMPACTNESS_REVIEW.md) covers open intervals around first crossings in d = 1–3, plus sufficiently small masses in d = 1, 2. All-mass binding remains open. |
+| G4 Unrestricted continuum well-posedness | OPEN | [Continuum review](CONTINUUM_REVIEW.md) gives local high-regularity existence, uniqueness, continuous dependence, conservation and a continuation criterion for each clock. Global generic continuation and local energy-space well-posedness are open. |
+| G5 Nonlinear stability | CONDITIONAL | Global cutoff set stability. Uncut phase and small-charge wave estimates hold throughout the high-regularity lifespan. The wave result requires d = 1, 2 and a strict energy margin. General neutral stability is refuted by the radial saddle below. |
+| G6 Temporal-law selection | NOT IDENTIFIABLE | Static data admit inequivalent clocks. Exact quadratic wave matching fixes order in the restricted pair. Literal P02 density transport fails for generic data of both. |
+| G7 Physical winding-state correspondence | NOT IDENTIFIABLE | [Cross-repository ledger](SELECTION_AND_RECONCILIATION.md) separates box spectra, fixed charge and free-space infima. No measured mass map is obtained. |
+| G8 Full foundational closure | OPEN | Independent constitutive and temporal inputs, global estimates and a physical correspondence remain outstanding. |
+
+[Formalization targets](FORMALIZATION_TARGETS.md) separate algebra from compactness, trace and flow obligations. Run `python review_checks.py` as well as the original checks below. The new script independently checks nine symbolic identities and the projected directional derivative, Hessian symmetry and differentiated energy work on 64, 128 and 256 sites. Tested with Python 3.12.16, SymPy 1.14.0 and NumPy 2.3.5. These finite tests do not certify PDE arguments.
 
 | Statement | Evidence and scope |
 |---|---|
