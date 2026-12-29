@@ -37,7 +37,7 @@ $$
  m_* = \inf\{m>0:I(m)<e_0m\}.
 $$
 
-Then $0<1/(\gamma C_q)\le m_*<\infty$. In fact (1)–(2) give a positive residual coefficient for masses strictly below this explicit bound. The wide plateau trials at the bulk density give $J(m)\to e_s<e_0$ at infinity. Their masses vary continuously through every sufficiently large value by varying the radius with a fixed monotone edge. Subadditivity and the dilute test give $I(m+t)\le I(m)+e_0t$. Consequently the strictly bound masses are exactly $(m_*,\infty)$ by continuity. At or below threshold equality holds, and a sequence of dilute shell packets prevents compactness of all minimizing sequences. Attainment below the explicit lower bound is impossible. This argument alone leaves possible coexisting minimizers at equality elsewhere unresolved. For $\gamma\le0$ the earlier pointwise bound excludes strict binding at all masses.
+Then $0<1/(\gamma C_q)\le m_*<\infty$. In fact (1)–(2) give a positive residual coefficient for masses strictly below this explicit bound. The wide plateau trials at the bulk density give $J(m)\to e_s<e_0$ at infinity. Their masses vary continuously through every sufficiently large value by varying the radius with a fixed monotone edge. Subadditivity and the dilute test give $I(m+t)\le I(m)+e_0t$. Consequently the strictly bound masses are exactly $(m_*,\infty)$ by continuity. At or below threshold equality holds, and a sequence of dilute shell packets prevents compactness of all minimizing sequences. Attainment at or below the explicit lower bound is impossible. Indeed the radial integral estimate is strict for every fixed positive a by extending the high part to the entire real line. Apply the estimate directly to the field by Fourier truncation and Minkowski at its chosen a, retaining the exact integral before bounding it. The resulting strict version of (2) excludes equality for any nonzero minimizer there. This argument alone leaves possible coexisting minimizers at equality elsewhere unresolved. For $\gamma\le0$ the earlier pointwise bound excludes strict binding at all masses.
 
 The threshold concerns beating dilution. Exclusion of splitting into two localized components requires a separate argument. Open intervals of compactness around mass records follow from the preceding theorem.
 
@@ -49,7 +49,7 @@ $$
  E(x)=\min_{m>0}\{I(m)+hm+x^2/(4m)\},\qquad L(x)=E(x)/x .
 $$
 
-This scalar minimum exists by continuity and coercivity at zero and infinity. A scalar minimum need not supply a field. We have $\omega_s\le L\le\omega_0$ by minimizing the bounding linear mass energies plus the velocity term. Every optimal mass lies in $[x/(4\omega_0),\omega_0 x/\omega_s^2]$. This proves continuity by local compactness, and $L(x)\to\omega_s$ at infinity by testing $m=x/(2\omega_s)$.
+This scalar minimum exists by continuity and coercivity at zero and infinity. A scalar minimum need not supply a field. We have $\omega_s\le L\le\omega_0$ by minimizing the bounding linear mass energies plus the velocity term. Every optimal mass lies in $[x/(4\omega_0),\omega_0 x/\omega_s^2]$. This proves continuity of the value and upper semicontinuity of the compact optimizer set by local compactness (see the [scalar counterexample](REFEREE_REVIEW.md) for the selection issue), and $L(x)\to\omega_s$ at infinity by testing $m=x/(2\omega_s)$.
 
 For $m>m_*$ write $d(m)=e_0-J(m)>0$. Strict advantage over $\omega_0 x$ occurs precisely when some such m satisfies
 
