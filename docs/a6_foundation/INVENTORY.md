@@ -2,19 +2,25 @@
 
 **C. NOT CLOSED** for the foundational route. There is a consistent restricted construction with an explicit temporal choice and Fourier cutoff. The early principles leave the constitutive law undetermined. The uncut high-regularity argument below leaves global continuation, physical selection of a clock and the stability of individual winding states unresolved.
 
+## Continuum follow-up
+
+* [Three-dimensional thresholds and compact charge intervals](THREE_DIMENSIONAL_BINDING.md) proves a positive finite onset for strict mass binding and one for strict charged binding in the stated regime. Every first charge-ratio crossing has a neighborhood of compact attainment. The profiles rotate globally.
+* [Continuation and global limits](GLOBAL_LIMITS.md) lowers the sufficient speed requirement to an integrable spatial supremum. Exact carriers exclude uniform control of the older integral on torus energy balls. The global projected limits have a specified feedback defect and agree with strong solutions during their existence.
+* [Transfer, source review and Lean targets 12–17](CONTINUUM_TRANSFER.md) gives a whole-space convergence criterion and applies a necessary frequency bound to the LHC offsets. [Verification](continuum_receipt.txt) records the checks. Previous reviews describe the earlier state of the argument. No sealed records changed.
+
 ## Reconciliation review
 
-PROVED denotes an analytical argument in this branch. Independent review and Lean verification of the new arguments are pending. For G2 and G6 the question is whether the common premises logically force a unique choice. G4 asks for a general uncut energy-space theory.
+PROVED denotes an analytical argument in this branch. See the [internal referee reconstruction](REFEREE_REVIEW.md) and [local checks](referee_receipt.txt). Six scalar identities were checked in Lean. External review and analytical formalization remain outstanding. For G2 and G6 the question is whether the common premises logically force a unique choice. G4 asks for a general uncut energy-space theory.
 
 | Gate | Verdict | Precise scope |
 |---|---|---|
 | G1 Static foundational derivation | PROVED | P09 Definitions 3.1, 3.2 and 4.1 imply static A6 exactly. The earlier principles alone do not. |
 | G2 Constitutive-law uniqueness | REFUTED | [Response counterfamilies](SELECTION_AND_RECONCILIATION.md) preserve the stated shared constraints. The affine inverse premise suffices. |
-| G3 Localized minimizer existence | PROVED | [Compactness review](COMPACTNESS_REVIEW.md) covers open intervals around first crossings in d = 1–3, plus sufficiently small masses in d = 1, 2. All-mass binding remains open. |
-| G4 Unrestricted continuum well-posedness | OPEN | [Continuum review](CONTINUUM_REVIEW.md) gives local high-regularity existence, uniqueness, continuous dependence, conservation and a continuation criterion for each clock. Global generic continuation and local energy-space well-posedness are open. |
-| G5 Nonlinear stability | CONDITIONAL | Global cutoff set stability. Uncut phase and small-charge wave estimates hold throughout the high-regularity lifespan. The wave result requires d = 1, 2 and a strict energy margin. General neutral stability is refuted by the radial saddle below. |
+| G3 Localized minimizer existence | PROVED | [Compactness review](COMPACTNESS_REVIEW.md) covers open intervals around first crossings in d = 1–3, plus sufficiently small masses in d = 1, 2. In 3D strict binding begins above a positive finite threshold. At and below the explicit sufficient lower bound there is no minimizer. Compact attainment for every mass above it remains open. |
+| G4 Unrestricted continuum well-posedness | OPEN | [Continuum review](CONTINUUM_REVIEW.md) gives local high-regularity existence, uniqueness, continuous dependence, conservation and a continuation criterion for each clock. The global limits may carry a defect. The defect vanishes during strong comparison under the weighted energy inequality. The weaker continuation criterion is proved. Its unconditional time-integrability estimate and local energy-space well-posedness remain open. |
+| G5 Nonlinear stability | CONDITIONAL | Global cutoff set stability. Uncut phase and small-charge wave estimates hold throughout the high-regularity lifespan. With a strict energy margin, wave set control includes small charges in d = 1, 2 and open charge intervals in d = 3. All-time control holds for the generalized limits. Global strong stability in a neighborhood remains conditional. General neutral stability is refuted by the radial saddle below. |
 | G6 Temporal-law selection | NOT IDENTIFIABLE | Static data admit inequivalent clocks. Exact quadratic wave matching fixes order in the restricted pair. Literal P02 density transport fails for generic data of both. |
-| G7 Physical winding-state correspondence | NOT IDENTIFIABLE | [Cross-repository ledger](SELECTION_AND_RECONCILIATION.md) separates box spectra, fixed charge and free-space infima. No measured mass map is obtained. |
+| G7 Physical winding-state correspondence | NOT IDENTIFIABLE | [Cross-repository ledger](SELECTION_AND_RECONCILIATION.md) separates box spectra, fixed charge and free-space infima. A sufficient transfer theorem now specifies the missing hypotheses. No measured mass map is obtained. |
 | G8 Full foundational closure | OPEN | Independent constitutive and temporal inputs, global estimates and a physical correspondence remain outstanding. |
 
 [Formalization targets](FORMALIZATION_TARGETS.md) separate algebra from compactness, trace and flow obligations. Run `python review_checks.py` as well as the original checks below. The new script independently checks nine symbolic identities and the projected directional derivative, Hessian symmetry and differentiated energy work on 64, 128 and 256 sites. Tested with Python 3.12.16, SymPy 1.14.0 and NumPy 2.3.5. These finite tests do not certify PDE arguments.

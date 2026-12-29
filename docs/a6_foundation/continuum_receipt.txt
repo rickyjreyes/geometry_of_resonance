@@ -1,0 +1,40 @@
+A6 continuum successor / base 6724b1e5725023086b54cc81f79033b649972344
+Python 3.12.16
+numpy 2.3.5 sympy 1.14.0
+python verify.py
+exact identities 8
+32 variation error 3.07e-10, radial curvature -0.225000
+64 variation error 3e-10, radial curvature -0.225000
+128 variation error 3e-10, radial curvature -0.225000
+python review_checks.py
+PASS affine inverse
+PASS carrier response
+PASS charge Hessian
+PASS mass comparison
+PASS velocity square
+PASS real Hessian
+PASS flux mismatch slope
+PASS neutral equilibrium
+PASS neutral saddle
+PASS grid 64 projected variation, symmetry, phase and wave work
+PASS grid 128 projected variation, symmetry, phase and wave work
+PASS grid 256 projected variation, symmetry, phase and wave work
+python threshold_checks.py <directory of the five selected author sources>
+PASS two-component coercive identity
+PASS critical radial weight
+PASS radial substitution
+PASS velocity square
+PASS charged interval
+PASS two endpoints
+PASS proportional charge split
+PASS record slope
+PASS carrier force
+PASS bulk energy
+NUMERICALLY VERIFIED squared-frequency lower endpoint 8.138124867889e-5
+MATCH P02
+MATCH P04
+MATCH P08
+MATCH P09
+MATCH spectral
+Omit the optional directory to run just the new mathematical checks.
+Analytic review and Lean formalization are pending. Symbolic checks certify identities only.
