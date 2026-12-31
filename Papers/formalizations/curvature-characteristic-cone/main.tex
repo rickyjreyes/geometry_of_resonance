@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Positive Fourth-Order Curvature Forms and the Absence of Real Characteristics}
+\author{Richard J. Reyes\\\small Independent Researcher\\\small ORCID: 0009-0005-5975-8718}
+\date{December 31, 2026\\\small Research draft; publication review pending}
+\hypersetup{pdfauthor={Richard J. Reyes},pdftitle={Positive Fourth-Order Curvature Forms and the Absence of Real Characteristics}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a three-coefficient fourth-order symbol involving the wave operator and the spatial Laplacian, we classify strict positivity of the underlying quadratic form, real characteristic directions, the repeated-root boundary, and a frozen temporal branch with growth proportional to spatial frequency. Strict positivity excludes every nonzero real characteristic covector; at the semidefinite boundary a real characteristic can occur only at a double reduced root. Under strict positivity a complex temporal root has strictly positive real part. These are elementary symbol-algebra results, presented with a complete derivation and exact Lean declaration correspondence. No nonlinear or variable-coefficient well-posedness result, dynamical metric completion, or physical validation is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} principal symbol, ellipticity, characteristic roots, fourth-order PDE, formal verification.\\
+\textbf{MSC 2020:} 35A18, 35J30, 12D10.
+\section{Model and mathematical scope}
+The fixed-background curvature-action audit in \cite{source} supplies a principal symbol proportional to a real form in the two squared frequencies. We study that symbol as the input, without claiming a formal derivation of the full variable-coefficient action. Write
+\[
+Q(X,Y)=\kappa X^2-\gamma XY+\theta Y^2,
+\qquad
+P_F(\tau,\xi)=2FQ(\tau^2-|\xi|^2,|\xi|^2),
+\]
+where $F>0$ is a fixed regular-point weight, $\tau\in\R$, $\xi\in\R^d$ and $d\ge1$. The sign convention is $\Box=-\partial_t^2+\Delta$. The relevant frozen principal differential expression is proportional to
+$\kappa\Box^2+\gamma\Box\Delta+\theta\Delta^2$.
+A characteristic covector means a nonzero real covector on which $P_F$ vanishes, using the usual principal-symbol convention \cite{evans}.
+This note separates the quadratic-form classification from the related canonical constraint-count and Sobolev ill-posedness analyses in \cite{constraint,uv}. It is not a claim that these classical methods are new.
+\section{Admissibility and ellipticity}
+\begin{theorem}\label{thm:pos}
+The form $Q$ is positive definite if and only if
+\[
+\kappa>0,\qquad \theta>0,\qquad \gamma^2<4\kappa\theta.
+\tag{A}
+\]
+Under (A) and $F>0$, one has $P_F(\tau,\xi)>0$ at every nonzero real covector.
+\end{theorem}
+\begin{proof}
+If $Q$ is positive definite, testing $(1,0)$ and $(0,1)$ gives $\kappa,\theta>0$. Testing $(\gamma,2\kappa)$ gives $\kappa(4\kappa\theta-\gamma^2)>0$. Conversely, completing the square gives
+\[
+Q(X,Y)=\kappa\left(X-\frac{\gamma}{2\kappa}Y\right)^2+
+\left(\theta-\frac{\gamma^2}{4\kappa}\right)Y^2.
+\]
+Both coefficients are positive under (A), and both squares can vanish only at the origin. For a real covector, the pair $(\tau^2-|\xi|^2,|\xi|^2)$ is zero precisely when $\tau=0=\xi$. Multiplication by $2F>0$ preserves strict positivity.
+\end{proof}
+The conclusion is spacetime ellipticity for the displayed principal symbol, not ellipticity of every possible completion of the original action.
+\section{Real characteristic classification}
+For $Y=|\xi|^2>0$ and $s=\tau^2/Y$, define
+\[
+q(s)=\kappa s^2-(2\kappa+\gamma)s+(\kappa+\theta+\gamma).
+\]
+\begin{theorem}\label{thm:roots}
+For any real $F\ne0$ and $Y>0$, a real temporal frequency solves $P_F(\tau,\xi)=0$ if and only if $q(s)=0$ for some $s\ge0$. For $\kappa>0$, there are two distinct positive reduced roots if and only if
+\[
+\gamma^2>4\kappa\theta,\qquad
+2\kappa+\gamma>0,\qquad \kappa+\theta+\gamma>0.
+\tag{B}
+\]
+\end{theorem}
+\begin{proof}
+Substitute $X=(s-1)Y$ to obtain $P_F=2FY^2q(s)$. The forward implication uses $s=\tau^2/Y$; for the converse choose $\tau=\sqrt{sY}$. The discriminant of $q$ is $D=\gamma^2-4\kappa\theta$. For $\kappa>0$, two distinct positive roots imply $D>0$ and positive sum and product; Vieta's formulas yield (B). Conversely $D>0$ gives two distinct real roots, a positive product makes their signs equal, and a positive sum makes both positive. Each positive reduced root gives two distinct real temporal frequencies for any $Y>0$.
+\end{proof}
+\begin{proposition}\label{prop:boundary}
+If $\gamma^2\le4\kappa\theta$ and $q(s)=0$ for a real $s$, then $\gamma^2=4\kappa\theta$. If also $\kappa\ne0$, then
+$Q(X,Y)=\kappa(X-\gamma Y/(2\kappa))^2$.
+\end{proposition}
+\begin{proof}
+From $q(s)=0$, expansion gives
+$(2\kappa s-(2\kappa+\gamma))^2=\gamma^2-4\kappa\theta$.
+The left side is nonnegative, forcing equality under the hypothesis. Substitute the boundary value $\theta=\gamma^2/(4\kappa)$ and expand the square.
+\end{proof}
+On this boundary with $\kappa>0$ the sole reduced root is $s=1+\gamma/(2\kappa)$. It describes real temporal frequencies only when $s\ge0$; thus the boundary condition alone does not guarantee a nonzero wave cone.
+\section{Frozen temporal growth}
+A spatial Fourier mode $e^{\lambda t+i\xi\cdot x}$ of the frozen principal expression has temporal polynomial
+\[
+p(\lambda,Y)=\kappa(\lambda^2+Y)^2+
+\gamma(\lambda^2+Y)Y+\theta Y^2.
+\]
+\begin{theorem}\label{thm:growth}
+Suppose (A). There exists $c_*>0$ such that for every $n>0$ one can choose $\lambda\in\C$ with $p(\lambda,n^2)=0$ and $\operatorname{Re}\lambda=nc_*$. One may take
+\[
+ \mu=-\frac{2\kappa+\gamma}{2\kappa}
+ +i\frac{\sqrt{4\kappa\theta-\gamma^2}}{2\kappa},
+ \qquad c_*^2=\frac{|\mu|+\operatorname{Re}\mu}{2}.
+\]
+\end{theorem}
+\begin{proof}
+The quadratic formula gives
+$\kappa(\mu+1)^2+\gamma(\mu+1)+\theta=0$.
+Its imaginary part is nonzero under (A). Choose a square root $w$ of $\mu$. Since $\mu$ is nonreal, $\operatorname{Re}w\ne0$; choose the sign of $w$ with $\operatorname{Re}w>0$. Writing $w=a+ib$ gives $|\mu|=a^2+b^2$ and $\operatorname{Re}\mu=a^2-b^2$, proving the stated positive formula. Set $\lambda=nw$ and $Y=n^2$. Then $p(\lambda,Y)=n^4[\kappa(\mu+1)^2+\gamma(\mu+1)+\theta]=0$, and the real part is $nc_*$.
+\end{proof}
+\paragraph{Examples.} For $(\kappa,\theta,\gamma)=(1,1,0)$, (A) holds and $\mu=-1+i$, yielding $c_*^2=(\sqrt2-1)/2$. For $(1,1,3)$, (B) holds but (A) does not; the two positive roots are $(5\pm\sqrt5)/2$. At $(1,1,-2)$ the form is the boundary square $(X+Y)^2$, and the sole reduced root is $s=0$.
+\section{Limitations and relation to prior work}
+The discriminant test and square-root construction are classical algebra; this development records their precise application and formal correspondence. The growing root is a result for the frozen principal expression, not itself a proof of a Sobolev estimate failure for arbitrary variable-coefficient equations. Lower-order terms, localization, and any nonlinear evolution require separate analysis. The note does not infer constraints of a dynamical metric, a general obstruction to every curvature model, or any physical instability measured in an experiment.
+\appendix
+\section{Formal verification correspondence}
+The public geometry repository source is pinned to
+\begin{center}\ttfamily\small 9c7664fe468c5081e7028a4b94bcacff35cee5e0\end{center}
+The Lake file specifies Lean 4.23.0 and Mathlib tag v4.23.0.
+The source file and namespace are:
+\begin{verbatim}
+lean/ReleaseProofs/S004CharacteristicCone.lean
+ReleaseProofs.S004CharacteristicCone
+\end{verbatim}
+The declaration mapping is:
+\begin{itemize}
+\item Theorem~\ref{thm:pos}: \texttt{symbolForm\_pos\_definite\_iff},
+\texttt{admissible\_elliptic\_covector}.
+\item Theorem~\ref{thm:roots}: \texttt{real\_characteristic\_iff},
+\texttt{two\_positive\_roots\_iff}.
+\item Proposition~\ref{prop:boundary}: \texttt{psd\_with\_real\_characteristic\_is\_boundary},\\
+\texttt{boundary\_perfect\_square}.
+\item Theorem~\ref{thm:growth}: \texttt{hadamardRatio\_root},
+\texttt{frozen\_symbol\_hadamard\_root},\\
+\texttt{sqrt\_re\_sq}, \texttt{admissible\_hadamard\_growth}.
+\end{itemize}
+Examples and the relation of the algebra to PDE interpretation are analytic exposition. The larger scoped no-go and localization developments are not claimed as theorems of this manuscript.
+\begin{verbatim}
+cd lean
+lake update
+lake exe cache get
+lake build
+lake env lean \
+  ../Papers/formalizations/curvature-characteristic-cone/verify.lean
+\end{verbatim}
+The exact declarations were inspected; a fresh transitive axiom audit and pinned dependency resolution are pending. Inspect only standard axiom sets and reject \texttt{sorryAx}. This manuscript is not independently peer reviewed.
+\paragraph{Attribution and AI use.}
+The existing repository attributes this research to Richard J. Reyes. OpenAI GPT-6.2 assisted with this draft's exposition, source inspection and typesetting; the original model-specific contributions could not be established from the source files alone. Author, provenance, overlap and rights review are pending; do not publish externally without approval.
+\begin{thebibliography}{9}
+\bibitem{evans} Lawrence C. Evans, \emph{Partial Differential Equations}, 2nd ed., American Mathematical Society, 2010.
+\bibitem{source} Richard J. Reyes, \emph{Geometry of Resonance}, public source snapshot above, \texttt{S004CharacteristicCone.lean} and fixed-background action audit, 2026.
+\bibitem{constraint} Richard J. Reyes, \emph{A Complete Constraint Count for a Regular Higher-Derivative Complex Scalar on a Fixed Flat Background}, manuscript, math repository, 2026.
+\bibitem{uv} Richard J. Reyes, \emph{Ultraviolet Sobolev Ill-Posedness for a Fourth-Order Wave Equation}, manuscript, math repository, 2026.
+\end{thebibliography}
+\end{document}

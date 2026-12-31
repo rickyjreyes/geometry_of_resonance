@@ -1,0 +1,11 @@
+import ReleaseProofs.S004CharacteristicCone
+#print axioms ReleaseProofs.S004CharacteristicCone.symbolForm_pos_definite_iff
+#print axioms ReleaseProofs.S004CharacteristicCone.admissible_elliptic_covector
+#print axioms ReleaseProofs.S004CharacteristicCone.real_characteristic_iff
+#print axioms ReleaseProofs.S004CharacteristicCone.two_positive_roots_iff
+#print axioms ReleaseProofs.S004CharacteristicCone.psd_with_real_characteristic_is_boundary
+#print axioms ReleaseProofs.S004CharacteristicCone.boundary_perfect_square
+#print axioms ReleaseProofs.S004CharacteristicCone.hadamardRatio_root
+#print axioms ReleaseProofs.S004CharacteristicCone.frozen_symbol_hadamard_root
+#print axioms ReleaseProofs.S004CharacteristicCone.sqrt_re_sq
+#print axioms ReleaseProofs.S004CharacteristicCone.admissible_hadamard_growth
