@@ -1,0 +1,82 @@
+[
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.symbolForm_pos_definite_iff",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:pos",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.admissible_elliptic_covector",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:pos",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.real_characteristic_iff",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:roots",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.two_positive_roots_iff",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:roots",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.psd_with_real_characteristic_is_boundary",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "prop:boundary",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.boundary_perfect_square",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "prop:boundary",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.hadamardRatio_root",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:growth",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.frozen_symbol_hadamard_root",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:growth",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.sqrt_re_sq",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:growth",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  },
+  {
+    "name": "ReleaseProofs.S004CharacteristicCone.admissible_hadamard_growth",
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "manuscript": "Papers/formalizations/curvature-characteristic-cone/main.tex",
+    "label": "thm:growth",
+    "verification": "declaration inspected; fresh transitive axiom audit pending"
+  }
+]

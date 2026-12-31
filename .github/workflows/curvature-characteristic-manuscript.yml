@@ -1,0 +1,57 @@
+name: Curvature characteristic-cone manuscript verification
+on:
+  pull_request:
+    paths:
+      - 'Papers/formalizations/curvature-characteristic-cone/**'
+      - 'lean/ReleaseProofs/S004CharacteristicCone.lean'
+      - '.github/workflows/curvature-characteristic-manuscript.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit exact roots
+        working-directory: lean
+        run: |
+          set -o pipefail
+          lake update
+          lake exe cache get
+          lake build ReleaseProofs.S004CharacteristicCone
+          lake env lean ../Papers/formalizations/curvature-characteristic-cone/verify.lean | tee /tmp/curvature-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/curvature-axioms.txt').read_text()
+          expected = set(re.findall(r'^#print axioms (\S+)', Path('../Papers/formalizations/curvature-characteristic-cone/verify.lean').read_text(), re.M))
+          results = {}
+          for match in re.finditer(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text):
+              results[match[1]] = {a.strip() for a in (match[2] or '').split(',') if a.strip()}
+          assert set(results) == expected, (expected, results)
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          assert all(x <= allowed for x in results.values()), results
+          print('Audited', len(results), 'exact roots')
+          PY
+  pdf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
+      - name: Recompile without replacing tracked PDF
+        working-directory: Papers/formalizations/curvature-characteristic-cone
+        run: |
+          mkdir /tmp/curvature-pdf
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/curvature-pdf main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/curvature-pdf main.tex
+          pdfinfo main.pdf
+          pdfinfo /tmp/curvature-pdf/main.pdf
+          ! grep -E 'undefined references|undefined citations' /tmp/curvature-pdf/main.log
