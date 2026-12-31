@@ -1,0 +1,22 @@
+# Numerical support only. numpy 2.6.0, scipy 1.18.1. Not a proof and not interval arithmetic.
+# 'edge' is the largest amplitude on the box boundary relative to the peak.
+
+## python numerical_support.py radial
+small-amplitude onset 4/(sqrt(q) gamma) = 81.3116
+ball   60: binding starts at 1.486 x that value, central density 0.2990; E>0 at 0.98, 0.9, 0.7: True
+ball  120: binding starts at 1.288 x that value, central density 0.1363; E>0 at 0.98, 0.9, 0.7: True
+ball  240: binding starts at 1.175 x that value, central density 0.0677; E>0 at 0.98, 0.9, 0.7: True
+radial mass 600: F/M = -0.23828
+radial mass 1200: F/M = -0.23371
+
+## python numerical_support.py axisym closure.py CASE, cases 0-9 (closure.py from Mass PR 34 at f967cbe)
+mass 1200 winding 0 spacing 0.3: F/M=-0.26523 nu=-0.28907 residual=2.5e-07 edge=1.0e-02
+mass 1200 winding 0 spacing 0.2: F/M=-0.26509 nu=-0.28915 residual=5.7e-07 edge=6.8e-03
+mass 2400 winding 0 spacing 0.3: F/M=-0.28273 nu=-0.31677 residual=3.7e-07 edge=5.7e-03
+mass 4800 winding 0 spacing 0.3: F/M=-0.30108 nu=-0.32112 residual=3.3e-07 edge=4.0e-03
+mass 12000 winding 0 spacing 0.4: F/M=-0.31292 nu=-0.32673 residual=4.9e-07 edge=4.8e-03
+mass 12000 winding 0 spacing 0.3: F/M=-0.31281 nu=-0.32654 residual=4.1e-07 edge=3.7e-03
+mass 18000 winding 0 spacing 0.4: F/M=-0.31872 nu=-0.33268 residual=1.6e-07 edge=2.4e-03
+mass 18000 winding 0 spacing 0.3: F/M=-0.31862 nu=-0.33269 residual=4.0e-07 edge=7.2e-03
+mass 11976 winding 12 spacing 0.4: F/M=-0.29631 nu=-0.36152 residual=2.6e-07 edge=2.0e-03
+mass 18000 winding 16 spacing 0.4: F/M=-0.30509 nu=-0.35608 residual=4.3e-07 edge=2.1e-03

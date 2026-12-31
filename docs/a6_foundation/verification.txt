@@ -1,0 +1,4 @@
+exact identities 8
+32 variation error 3.07e-10, radial curvature -0.225000
+64 variation error 3e-10, radial curvature -0.225000
+128 variation error 3e-10, radial curvature -0.225000

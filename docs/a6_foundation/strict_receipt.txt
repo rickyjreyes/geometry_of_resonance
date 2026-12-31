@@ -1,0 +1,16 @@
+symbolic cutoff, neutral Hessian, shell tangent, auxiliary and sheet identities passed
+eps=0.00: vacuum floor 0.2000000000, bulk floor 0.3555728090
+eps=0.01: vacuum floor 0.2020253553, bulk floor 0.3611821614
+eps=0.02: vacuum floor 0.2041028867, bulk floor 0.3669594841
+eps=0.05: vacuum floor 0.2106723119, bulk floor 0.3853804881
+k=50: exact plane energy per norm -3951/1250000
+k=20: exact plane energy per norm -12951/1250000
+32 real-metric velocity square checks passed
+trial radius 10: excess / M^(2/3) = 473.5653117
+trial radius 100: excess / M^(2/3) = 465.3267690
+trial radius 1000: excess / M^(2/3) = 464.5433191
+trial radius 10000: excess / M^(2/3) = 464.4654263
+3 mixed-mode flows passed derivative checks and energy and charge drift tests (< 1e-8)
+exact mass 1200: F/M in [-0.234874458, -0.234864804]
+exact mass 600: F/M in [-0.238705753, -0.238696396]
+F(radial_1200) - 2 F(radial_600) >= 5732907/1250000 > 4

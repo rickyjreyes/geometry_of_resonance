@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Real}{Re}\DeclareMathOperator{\Imag}{Im}\DeclareMathOperator{\supp}{supp}
+\newcommand{\Ee}{\mathcal E}
+\title{Existence, binding and dynamical compatibility\\ of the A6 confinement functional}
+\author{Richard J. Reyes}
+\date{Draft for independent review, December 2026}
+\emergencystretch=3em
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{document}
+\maketitle
+\begin{abstract}
+The A6 functional of Wave Confinement Theory assigns to a complex field $u$ on $\R^3$ the energy
+$F=\int c(\abs u^2)\abs{\Delta u}^2-2\abs{\nabla u}^2+\tfrac b2\abs u^4$ with $c(r)=1+A/(1+r)$, at fixed norm $M=\int\abs u^2$.
+We trace its density response to an April 2025 real-field Lagrangian, correct that Lagrangian's field equation, and separate what it implies from what was added later.
+We then prove, without a spectral cutoff, that strict binding occurs exactly for $b<2A/(1+A)^2$ and $M>m_*$, with
+$4\sqrt q/\gamma\le m_*\le 4/(\sqrt q\,\gamma)$, $q=1/(1+A)$, $\gamma=Aq^2-b/2$, and with a computable improvement of the lower bound.
+Every minimizing sequence at every mass above $m_*$ breaks into finitely many attained minimizers with no dispersed remainder. A minimizer exists at every mass in $(m_*,2m_*]$, where subadditivity is strict.
+The key step excludes minimizers whose multiplier sits at the edge of the spectrum.
+We give the sign conditions on the five original coefficients, inequalities for the static states used in related work, a global existence theorem for the norm-preserving descent flow, and obstructions showing that the exact functional cannot be the static limit of a positive-energy theory that also has a canonical local field with finite propagation speed, or that is Lorentz invariant.
+The coefficients $A$ and $b$ are restricted to an open region. Nothing here selects a point in it.
+\end{abstract}
+
+\section{Scope and summary}
+Throughout, $A>0$, $b>0$, $q=(1+A)^{-1}$, $\kappa=\sqrt q$, $\rho=\abs u^2$ and $\gamma=Aq^2-b/2$. We write
+\[
+F(u)=\int_{\R^3}c(\rho)\abs{\Delta u}^2-2\abs{\nabla u}^2+\tfrac b2\rho^2,\quad M(u)=\int\rho,\quad
+I(m)=\inf_{u\in H^2,\,M(u)=m}F(u),\quad J=I/m .
+\]
+The \emph{dilute} value is $-qm$, reached in the limit by wave packets of vanishing amplitude at wavenumber $\kappa$. We say a mass is \emph{bound} if $I(m)<-qm$. \emph{Localization} means a stationary field of finite norm. \emph{Local stability} means a positive second variation up to symmetries. \emph{Global minimality} means $F(u)=I(M(u))$. These are different properties.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.58\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}\toprule
+Question & Status\\\midrule
+Real-field density response of A6 present in April 2025 Eq.~(99) & Unconditionally derived (Prop.~\ref{prop:april})\\
+Its extension to complex fields & Underdetermined\\
+P09 response from shared symmetry and scale principles & Falsified as a uniqueness claim\\
+P09 response from curvature-squared density, additive regularization and minimal complexification & Conditionally derived\\
+Binding if and only if $b<2A/(1+A)^2$ and $M>m_*$ & Unconditionally derived (Thm.~\ref{thm:bracket})\\
+Finite decomposition; attainment on $(m_*,2m_*]$ & Unconditionally derived (Thm.~\ref{thm:decomp})\\
+$m_*=4/(\sqrt q\gamma)$ at $A=4$, $b=0.1$ & Numerically supported (radial fields)\\
+$m_*<4/(\sqrt q\gamma)$ for large $A$ at fixed $Ab<2$ & Unconditionally derived (Thm.~\ref{thm:first})\\
+Fragmentation of unrestricted minimizers at general mass & Underdetermined; excluded at unboundedly many masses\\
+Values of $A$, $b$ and the units & Underdetermined\\
+Global existence of norm-preserving descent & Unconditionally derived (Thm.~\ref{thm:flow})\\
+Unique conservative clock & Falsified\\
+Exact $F$ with positive energy and a canonical local causal field & Mathematically obstructed (Thm.~\ref{thm:inertia})\\
+Exact $F$ from a positive Lorentz-invariant theory & Mathematically obstructed (Thm.~\ref{thm:lorentz})\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The April 2025 Lagrangian}
+The earliest version of \emph{The Geometry of Resonance} preserved in the repository \cite{GOR} is dated 22--23 April 2025. It has two curvature constructions for a real field $\psi$. Its Eq.~(88) is
+$[\partial_t^2-c^2\nabla^2+m^2+\alpha W_\psi]\psi=0$, with $W_\psi=-\nabla^2\psi/\psi$. Its Eq.~(99) is
+\begin{equation}\label{eq:april}
+\mathcal L=\tfrac12\partial_\mu\psi\partial^\mu\psi-\tfrac12m^2\psi^2-\tfrac\lambda4\psi^4+\alpha\frac{(\nabla^2\psi)^2}{\psi^2+\varepsilon}.
+\end{equation}
+\begin{proposition}\label{prop:april}
+\begin{enumerate}
+\item Eq.~(88) is linear: $\alpha W_\psi\psi=-\alpha\nabla^2\psi$. It has no density response.
+\item With $D=\psi^2+\varepsilon$ and $\Box=\partial_t^2-\Delta$, the Euler--Lagrange equation of \eqref{eq:april} is
+\begin{equation}\label{eq:EL}
+\Box\psi+m^2\psi+\lambda\psi^3=2\alpha\Delta\frac{\Delta\psi}{D}-2\alpha\frac{\psi(\Delta\psi)^2}{D^2},
+\end{equation}
+whose right side equals
+\[
+\alpha\Bigl[\frac{2\Delta^2\psi}{D}-\frac{6\psi(\Delta\psi)^2}{D^2}-\frac{8\psi\nabla\psi\cdot\nabla\Delta\psi}{D^2}-\frac{4\abs{\nabla\psi}^2\Delta\psi}{D^2}+\frac{16\psi^2\abs{\nabla\psi}^2\Delta\psi}{D^3}\Bigr].
+\]
+The printed Eq.~(103) has $-4$ in place of $-6$ and omits the last three terms.
+\item The static energy of \eqref{eq:april} is the real restriction of
+\[
+\int\Bigl(a_4+\frac{\kappa_r}{\abs\psi^2+\delta^2}\Bigr)\abs{\Delta\psi}^2-a_2\abs{\nabla\psi}^2+\mu\abs\psi^2+\frac{\beta_F}2\abs\psi^4
+\]
+at $a_4=0$, $a_2=-\tfrac12$, $\mu=\tfrac12m^2$, $\kappa_r=-\alpha$, $\delta^2=\varepsilon$, $\beta_F=\lambda/2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is a substitution. For (ii) vary $\psi$ and integrate the term containing $\Delta h$ by parts twice; then expand $\Delta(\Delta\psi/D)$. (iii) follows by reading off coefficients.
+\end{proof}
+So the reciprocal weight $\abs{\Delta\psi}^2/(\psi^2+\delta^2)$ is an original April 2025 ingredient on real fields. Four things came later: the sign $\kappa_r>0$ in the energy, the bare stiffness $a_4>0$, the reversed gradient sign $a_2>0$, and the complex field. With the April sign $\alpha>0$ the static energy is unbounded below. With $\alpha<0$ it is positive when $\lambda\ge0$ but selects no nonzero wavenumber, because its quadratic symbol $\tfrac12m^2+\tfrac12k^2+(\abs\alpha/\varepsilon)k^4$ is increasing. The binding mechanism studied below therefore does not follow from \eqref{eq:april}.
+
+\paragraph{Complex extensions.} Let $j=\Imag\bar u\nabla u$ and $n=\Imag\bar u\Delta u$. For smooth $f_1,f_2\ge0$ of polynomial growth compatible with $H^2$, the densities $f_1(\rho)\abs j^2$ and $f_2(\rho)n^2$ are invariant under phase, translation and rotation, and vanish on real fields. Adding them changes the energy of a carrier $\sqrt\rho e^{ikx}$. Hence the real functional determines the complex one only up to an infinite-dimensional family. Replacing $\abs{\Delta u}^2$ by $(\Real\bar u\Delta u)^2/\rho$ is another member.
+
+\paragraph{What selects the P09 response \cite{P09}.} Assume (S1) the curvature energy density is $\alpha' W^2$ with $W=-\Delta\psi/\psi$ on real fields, up to regularization; (S2) the denominator $\psi^2$ is regularized by adding a constant; (S3) the complex energy replaces squares by squared moduli. Then the density is $\alpha'\abs{\Delta u}^2/(\abs u^2+\delta^2)$ and with a separate bare stiffness one obtains $c$. (S1) and (S2) are in \eqref{eq:april}. (S3) is an added convention. The same papers contain a second regularization, $\psi+\varepsilon e^{-\alpha\psi^2}$, which leads to the different weight used in the S004 action, so (S2) is itself a choice. Equivalently, $c$ is the unique response whose excess compliance $(c-1)^{-1}$ is affine in $\rho$ with the given value and slope at zero. That is a characterization and not a physical principle.
+
+\section{Bulk energy and coefficient signs}
+Since $-2\int\abs{\nabla u}^2=2\Real\int\bar u\Delta u$,
+\begin{equation}\label{eq:square}
+F(u)=\int c(\rho)\abs{\Delta u+u/c(\rho)}^2+\int\rho\,e(\rho),\qquad e(r)=-\frac1{c(r)}+\frac{br}2 .
+\end{equation}
+Here $e(r)-e(0)=r\bigl[\tfrac b2-\tfrac{A}{(1+A)(1+A+r)}\bigr]$. So $e<e(0)=-q$ somewhere if and only if $b<2Aq^2$, that is $\gamma>0$. In that case the minimum is at
+\[
+r_s=\sqrt{2A/b}-1-A,\qquad e_s=-1+\sqrt{2Ab}-\tfrac b2(1+A),\qquad k_s^2=1-\sqrt{Ab/2}.
+\]
+\begin{proposition}[General coefficients]\label{prop:signs}
+Let $F_0=\int(a_4+\kappa_r/(\rho+\delta^2))\abs{\Delta\psi}^2-a_2\abs{\nabla\psi}^2+\tfrac{\beta_F}2\rho^2$ with real coefficients, $\delta>0$.
+\begin{enumerate}
+\item If $a_4>0$ and $a_4+\kappa_r/\delta^2>0$, then $F_0$ is bounded below and coercive in $H^2(\R^3)$ at every fixed norm, for every real $a_2,\beta_F$. If $a_4<0$ or $a_4+\kappa_r/\delta^2<0$, it is unbounded below at every norm.
+\item In the first case of (i), $F_0\ge-CM$ for all fields with one constant $C$ if and only if $\beta_F\ge0$.
+\item If $a_4=0<\kappa_r$ and $a_2>0$, then $F_0$ is bounded below at fixed norm if and only if $\beta_F\ge a_2^2/(2\kappa_r)$.
+\item In the first case of (i), the quadratic part selects a nonzero wavenumber if and only if $a_2>0$. If moreover $\beta_F\ge0$, some norm is strictly bound if and only if
+\begin{equation}\label{eq:region}
+\kappa_r>0\quad\text{and}\quad 2\beta_F(a_4\delta^2+\kappa_r)^2<\kappa_r a_2^2 .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The stiffness lies between two positive constants. For $\beta_F<0$ use $\norm\psi_4^4\le C\norm\psi_2^{5/2}\norm{\Delta\psi}_2^{3/2}$, which has power below two. Conversely take a fixed envelope times $e^{ikx}$ with $k\to\infty$, at large density if $a_4<0$ and at small density otherwise; the leading energy is a negative multiple of $k^4$.
+(ii) For $\beta_F\ge0$ use the analogue of \eqref{eq:square}. For $\beta_F<0$ use large balls at density $r$ and let $r\to\infty$.
+(iii) Completing the square bounds the density below by $(\tfrac{\beta_F}2-\tfrac{a_2^2}{4\kappa_r})\rho^2-\tfrac{a_2^2\delta^2}{4\kappa_r}\rho$. For $\beta_F<a_2^2/(2\kappa_r)$ take a ball of density $r$ and radius $\sim r^{-1/3}$ with $k^2=a_2r/(2\kappa_r)$. Since $kr^{-1/3}\to\infty$ the edge is negligible, and the energy per norm tends to $-\infty$ linearly in $r$.
+(iv) The quadratic symbol is $(a_4+\kappa_r/\delta^2)k^4-a_2k^2$. If $a_2\le0$ and $\beta_F\ge0$ then $F_0\ge0$ while dilute fields reach $0$, so nothing is bound. For $a_2>0$ rescale to $(A,b)$ and use the bulk criterion. If $\kappa_r\le0$ the stiffness is nondecreasing in $\rho$, so $e$ is nondecreasing and nothing is bound.
+\end{proof}
+Two dimensionless numbers remain, $A=\kappa_r/(a_4\delta^2)$ and $b=4\beta_F\delta^2a_4/a_2^2$. The admissible binding region is $0<b<2A/(1+A)^2$, equivalently $b<\tfrac12$ and $A$ strictly between $(1-b\mp\sqrt{1-2b})/b$. A spectral cutoff $\Lambda$ leaves the binding criterion unchanged as long as $\Lambda^2>q$. It changes $e_s$ only if $\Lambda^2<k_s^2$, which is below one.
+
+\section{The critical estimate and the mass threshold}
+Put $z=(\Delta+q)u$ and $\Ee(u)=F(u)+qM(u)$. Expanding,
+\begin{equation}\label{eq:resid}
+\Ee(u)=\norm z_2^2+A\int\frac{\abs{z+q\rho u}^2}{1+\rho}-\gamma\int\rho^2 .
+\end{equation}
+\begin{lemma}\label{lem:interp}
+For $a\in[1,1+A)$ and $(a-1)\rho<1+A-a$ the density of $\Ee$ is at least $a\abs z^2-G_a(\rho)\rho^2$, where
+\[
+G_a(r)=\frac{Aq^2(1+A-a)}{1+A-a-(a-1)r}-\frac b2 .
+\]
+$G_a$ is nondecreasing in $r$, $G_a(0)=\gamma$ and $G_1\equiv\gamma$.
+\end{lemma}
+\begin{proof}
+With $d=1+A-a-(a-1)\rho$ the difference of the two sides is $\abs{dz+qA\rho u}^2/((1+\rho)d)$.
+\end{proof}
+\begin{theorem}[Critical estimate]\label{thm:crit}
+For nonzero $u\in H^2(\R^3)$ with $m=M(u)$ and $\tau=\norm z_2/(q\sqrt m)$,
+\begin{align}
+\norm u_4^4&\le\frac{\varphi(\tau)}{4\sqrt q}\,m\norm z_2^2,\notag\\
+\varphi(\tau)&=(1+\tau^2)^{-1/4}\Bigl[1-\sqrt{\tfrac12\bigl(1-(1+\tau^2)^{-1/2}\bigr)}\Bigr]<1,\label{eq:crit}\\
+\sup\abs u^2&\le R_m(\tau):=\frac{mq^{3/2}}{2\pi}\,\tau\,\sqrt{\tfrac12\bigl(1+\sqrt{1+\tau^2}\bigr)}.\label{eq:sup}
+\end{align}
+The constant $1/(4\sqrt q)$ cannot be lowered.
+\end{theorem}
+\begin{proof}
+Write $f(s)=\norm{\hat u(s\,\cdot)}_{L^2(S^2)}$ with $\hat u=\int e^{-ikx}u$. Foschi's sharp inequality \cite{Foschi} is $\norm{\int_{S^2}e^{ix\omega}g\dd\omega}_{L^4}\le2\pi\norm g_2$, with constants extremal: for $g=1$ the field is $4\pi\sin\abs x/\abs x$ and $\int_0^\infty\sin^4s/s^2\dd s=\pi/4$. By Minkowski and scaling $\norm u_4\le(2\pi)^{-2}\int_0^\infty s^{5/4}f(s)\dd s$. Put $\alpha=\norm z_2/\sqrt m$. Plancherel gives $\int s^2f^2[(s^2-q)^2+\alpha^2]\dd s=(2\pi)^3\cdot2\norm z_2^2$. Cauchy--Schwarz and $y=s^2$ give
+\[
+\norm u_4^2\le\frac{\norm z_2^2}{2\pi}\int_0^\infty\frac{y^{-1/4}\dd y}{(y-q)^2+\alpha^2}.
+\]
+The integral is $\pi p^{-1/4}\sin(\theta/4)/(\alpha\sin(\pi/4))$ with $p=\sqrt{q^2+\alpha^2}$, $\cos\theta=-q/p$. Squaring and using $2\sin^2(\theta/4)=1-\cos(\theta/2)$ yields \eqref{eq:crit}. For \eqref{eq:sup} use $\abs{u(x)}\le(2\pi)^{-3}\int\abs{\hat u}$, the same weight and $\int_0^\infty y^{1/2}[(y-q)^2+\alpha^2]^{-1}\dd y=\pi\sqrt{(p+q)/2}/\alpha$.
+
+For sharpness take $u_\epsilon=\sigma e^{-\epsilon r}\sin(\kappa r)/r$. As $\epsilon\to0$, $M\sim\pi\sigma^2/\epsilon$, $\norm z_2^2\sim4\pi q\epsilon\sigma^2$ and $\norm{u_\epsilon}_4^4\to\pi^2\sqrt q\,\sigma^4$.
+\end{proof}
+Define $\Ee(m)=I(m)+qm$ and $m_*=\inf\{m:\Ee(m)<0\}$. Let $m_{\rm low}$ be the supremum of the $m$ such that for every $\tau>0$ there is $a\in[1,1+A)$ with $(a-1)R_m(\tau)<1+A-a$ and
+\begin{equation}\label{eq:mlow}
+a>G_a(R_m(\tau))\,\frac{m\,\varphi(\tau)}{4\sqrt q}.
+\end{equation}
+\begin{theorem}[Threshold]\label{thm:bracket}
+If $b\ge2Aq^2$ then $\Ee(u)>0$ for every nonzero $u$. If $b<2Aq^2$ then
+\[
+\frac{4\sqrt q}\gamma\le m_{\rm low}\le m_*\le\frac4{\sqrt q\,\gamma},
+\]
+a mass is bound if and only if $m>m_*$, and $\Ee(u)>0$ for every nonzero $u$ with $M(u)<m_{\rm low}$ or $M(u)\le4\sqrt q/\gamma$.
+\end{theorem}
+\begin{proof}
+If $\gamma\le0$, all terms of \eqref{eq:resid} are nonnegative and $z\ne0$. Let $\gamma>0$ and let \eqref{eq:mlow} hold at $m$. Lemma~\ref{lem:interp} with $r=R_m(\tau)$ and \eqref{eq:crit} give $\Ee(u)>0$. The condition is monotone in $m$. For $m\le4\sqrt q/\gamma$ the choice $a=1$ works since $\varphi<1$. For the upper bound insert $u_\epsilon$ at fixed mass, so $\sigma^2\sim m\epsilon/\pi$. In $\Ee$ the terms containing an extra power of $\rho$ are $O(\epsilon^{5/2})$ by Cauchy--Schwarz, while
+\[
+(1+A)\norm z_2^2-\gamma\norm{u_\epsilon}_4^4=\epsilon^2m\bigl(4-\gamma\sqrt q\,m+o(1)\bigr).
+\]
+Finally packets give $I(m+n)\le I(m)-qn$, so $\Ee$ is nonincreasing, and bound masses form a half line.
+\end{proof}
+At $A=4$, $b=0.1$ the elementary bracket is $16.262\le m_*\le81.312$, with ratio exactly $1+A$. Interval arithmetic certifies $m_{\rm low}>42$. Table~\ref{tab:low} lists other points.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+$A$&$b$&$4\sqrt q/\gamma$&certified lower bound&$4/(\sqrt q\gamma)$\\\midrule
+4&0.1&16.262&42&81.312\\
+6.5&0.0855&20.062&71&150.462\\
+2.5&0.2&20.542&34&71.899\\
+1&0.1&14.142&18&28.284\\
+20&0.01&21.632&228&454.266\\\bottomrule
+\end{tabular}
+\caption{Rigorous brackets for $m_*$.}\label{tab:low}
+\end{table}
+
+\section{Compactness and the decomposition theorem}
+From now on $0<b<2Aq^2$. Placing near-minimizers far apart gives $I(m+n)\le I(m)+I(n)$, so $\Ee$ is subadditive. It is continuous, nonincreasing, zero on $(0,m_*]$ and negative beyond.
+The next lemma is concentration compactness \cite{Lions} adapted to the density-weighted Laplacian.
+\begin{lemma}[Extraction]\label{lem:extract}
+Let $\Ee(m)<0$ and let $(u_n)$ be a minimizing sequence for $I(m)$. After translations and passing to a subsequence, $u_n\rightharpoonup v\ne0$ in $H^2$. With $t=M(v)$ one has $F(v)=I(t)$ and $I(m)=I(t)+I(m-t)$. If $t=m$ the convergence is strong in $H^2$. If $t<m$ there is a minimizing sequence for $I(m-t)$.
+\end{lemma}
+\begin{proof}
+Since $c\ge1$, $F\ge\tfrac12\norm{\Delta u}_2^2-2M$, so $(u_n)$ is bounded in $H^2$ and uniformly H\"older continuous. If $\sup\abs{u_n}\to0$ then $\int\rho_n^2\to0$ and \eqref{eq:resid} gives $\liminf\Ee(u_n)\ge0$, a contradiction. Translate so that $\abs{u_n(0)}\ge\delta>0$ and pass to a limit $v\neq0$, locally uniform and strong in $H^1_{loc}$. Let $\chi_R^2+\eta_R^2=1$ be smooth, $\chi_R=1$ on $B_R$, $\supp\chi_R\subset B_{2R}$, with derivatives of order $j$ bounded by $CR^{-j}$. Because $\chi\nabla\chi+\eta\nabla\eta=0$,
+\begin{equation}\label{eq:ims}
+\Bigl|F(u_n)-F(\chi_Ru_n)-F(\eta_Ru_n)\Bigr|\le CR^{-2}+C\sup_{R\le\abs x\le2R}\abs{u_n}^2 .
+\end{equation}
+On $B_{2R}$ the weights $c(\abs{\chi_Ru_n}^2)$ converge uniformly and $\Delta(\chi_Ru_n)$ converges weakly, so the lower limit of $F(\chi_Ru_n)$ is at least $F(\chi_Rv)$. Also $F(\eta_Ru_n)\ge I(M(\eta_Ru_n))$ and $M(\eta_Ru_n)\to m-M(\chi_Rv)$. Let $n\to\infty$, then $R\to\infty$: $I(m)\ge F(v)+I(m-t)\ge I(t)+I(m-t)\ge I(m)$. All are equalities, and a diagonal sequence $\eta_{R_n}u_n$, renormalized, minimizes $I(m-t)$. If $t=m$ then $u_n\to v$ in $L^2$, hence in $H^1$ and $L^\infty$, and $\int c(\abs v^2)\abs{\Delta u_n}^2\to\int c(\abs v^2)\abs{\Delta v}^2$ gives strong convergence.
+\end{proof}
+\begin{theorem}[No minimizer on a flat piece]\label{thm:flat}
+There is no $U\in H^2$ with $M(U)=m>0$, $F(U)=I(m)$ and $\Ee(m+\eta)=\Ee(m)$ for some $\eta>0$.
+\end{theorem}
+\begin{proof}
+Suppose there is. Constants $C$ below may depend on $U$.
+
+\emph{Step 1. Free criticality.} As $\Ee$ is nonincreasing, $\Ee(u)\ge\Ee(U)$ whenever $M(u)\le m+\eta$. So $U$ is an interior local minimum of the functional $\Ee$ on $H^2$: its first variation vanishes and its second variation is nonnegative on all of $H^2$. Write $\Ee(u)=q^{-1}\norm{(\Delta+q)u}_2^2+N(u)$ with
+\[
+N(u)=\int-A\,p(\rho)\abs{\Delta u}^2+\tfrac b2\rho^2,\qquad p(r)=\frac r{1+r}.
+\]
+The equation is
+\begin{equation}\label{eq:threshold}
+(\Delta+q)^2U=g:=q\bigl[A\Delta(p(\rho)\Delta U)+Ap'(\rho)\abs{\Delta U}^2U-b\rho U\bigr].
+\end{equation}
+With $P=c(\rho)\Delta U$ this is a semilinear second-order system for $(U,P)$. Elliptic regularity makes $U$ smooth, with all derivatives tending to zero at infinity, and testing with a cutoff times $\bar U$ gives the local estimate
+\begin{equation}\label{eq:local}
+\sum_{\abs\beta\le6}\int_{B_h(x)}\abs{D^\beta U}^2\le Ch^{-K}\int_{B_{2h}(x)}\abs U^2,\qquad0<h\le1 .
+\end{equation}
+
+\emph{Step 2. Shell waves.} Let $\phi$ be a finite combination of $j_l(\kappa r)Y_{lm}$. Then $\Delta\phi=-q\phi$ and $\int_{B_R}\abs\phi^2\le CR$, so for a cutoff $\chi(\cdot/R)$, $\norm{(\Delta+q)(\chi\phi)}_2^2\le C/R$. Applying the second variation to $\chi\phi$ and $i\chi\phi$ and letting $R\to\infty$ leaves only that of $N$. The sum is $2\int\abs\phi^2W$ with
+\[
+W=-A\bigl[q^2p-2qp'\Real(\bar U\Delta U)+(p'+\rho p'')\abs{\Delta U}^2\bigr]+2b\rho .
+\]
+Summing over $m$ and then over $l$ with weights $\beta_l\ge0$ of exponential decay,
+\begin{equation}\label{eq:weightineq}
+\int_{\R^3}w\,W\ge0,\qquad w(x)=\sum_l\beta_l(2l+1)j_l(\kappa\abs x)^2 .
+\end{equation}
+
+\emph{Step 3. A slowly varying weight.} The recurrence $(2l+1)j_l'=lj_{l-1}-(l+1)j_{l+1}$ gives, after summation by parts,
+\[
+w'(r)=2\kappa\sum_{l\ge1}l(\beta_l-\beta_{l-1})j_lj_{l-1}.
+\]
+If $e^{-\alpha}\le\beta_l/\beta_{l-1}\le e^\alpha$ then $\abs{\beta_l-\beta_{l-1}}\le2\sinh(\alpha/2)\sqrt{\beta_l\beta_{l-1}}$, and $2xy\le x^2+y^2$ yields
+\begin{equation}\label{eq:slow}
+\abs{w'}\le\epsilon w,\qquad\epsilon=2\kappa\sinh(\alpha/2).
+\end{equation}
+Use $\beta_l^{(L)}=\min(e^{\alpha l},e^{\alpha(2L-l)})$. As $L\to\infty$ the weights $w_L$ increase to $w_\infty=\sum e^{\alpha l}(2l+1)j_l^2$, which is locally bounded. Since $e^{\alpha l}\ge P_l(\cosh\alpha)$, the addition theorem gives
+\begin{equation}\label{eq:growth}
+w_\infty(r)\ge\frac{\sinh(\epsilon r)}{\epsilon r}.
+\end{equation}
+
+\emph{Step 4. Exponential decay.} Let $z=(\Delta+q)U$. Where $\rho$ is small, $W=-4\gamma\rho+O(\abs z\abs U+\abs z^2)+O(\rho^2+\rho\abs{\Delta U}^2)$. Let $\theta(R)\to0$ bound $\sup_{\abs x>R}\sum_{\abs\beta\le4}\abs{D^\beta U}$. For large $R_0$, on $\abs x>R_0$,
+\begin{equation}\label{eq:tail}
+W\le-3\gamma\rho+C\abs z^2 .
+\end{equation}
+Multiply $(\Delta+q)z=g$ by $\omega\bar U$, $\omega=w\chi^2$ with $\chi=0$ on $B_{R_0}$ and $\chi=1$ off $B_{R_0+1}$, and integrate:
+\[
+\int\omega\abs z^2=\Real\int\omega\bar Ug-\Real\int z\nabla\omega\cdot\nabla\bar U+\Real\int\bar U\nabla\omega\cdot\nabla z .
+\]
+By \eqref{eq:slow} a unit translation changes $w$ by a bounded factor, so \eqref{eq:local} controls weighted derivatives by weighted mass. Also $\abs g\le C\theta(R_0)^2\sum_{\abs\beta\le4}\abs{D^\beta U}$ outside $B_{R_0}$. Hence
+\[
+\int\omega\abs z^2\le C\bigl(\epsilon+\theta(R_0)\bigr)\int_{\abs x>R_0+1}w\rho+C_{R_0}\sup_{B_{R_0+1}}w ,
+\]
+where the $C$ in front of the first term does not depend on $\epsilon\le1$ or $R_0$. Fix $\alpha$ small, then $R_0$ large. With \eqref{eq:weightineq} and \eqref{eq:tail}, $\int_{\abs x>R_0+1}w_L\rho\le C_{R_0}\sup_{B_{R_0+1}}w_L$, uniformly in $L$. Let $L\to\infty$. By \eqref{eq:growth}, $\int e^{2a_0\abs x}\abs U^2<\infty$ for some $a_0>0$.
+
+\emph{Step 5. Arbitrary rates.} Let $S(a)=\max_{\abs\beta\le4}\norm{e^{a\abs x}D^\beta U}_2$. Every term of $g$ is bounded by two factors with at most two derivatives and one with at most four. Sobolev embedding and \eqref{eq:local} on balls of radius $1/(1+a)$ give $\norm{e^{3a\abs x}g}_2\le C(1+a)^KS(a)^3$. If $S(a)<\infty$, then $\hat U$ is holomorphic for $\abs{\Imag\zeta}<a$, $\hat g$ for $\abs{\Imag\zeta}<3a$, and $(q-\zeta\cdot\zeta)^2\hat U=\hat g$ in the smaller tube. The set $\{\zeta\cdot\zeta=q,\ \abs{\Imag\zeta}<3a\}$ is a complex manifold. It is connected, since $\zeta=x+iy$ with $x\cdot y=0$, $\abs x^2=q+\abs y^2$ retracts to the sphere $y=0$. On it $\hat g$ vanishes near $y=0$, hence everywhere; dividing once and repeating, $\hat U=\hat g/(q-\zeta\cdot\zeta)^2$ is holomorphic for $\abs{\Imag\zeta}<3a$.
+
+The division is uniformly bounded. Given $0<\delta\le1$, choose $\vartheta\le\min(\sqrt{2q}/4,\delta/2)$ and $\vartheta_1=\min(\sqrt{2q}\vartheta/4,q/2)$. If $\abs{q-\zeta\cdot\zeta}\ge\vartheta_1$ divide directly. Otherwise $\abs\zeta^2\ge q/2$, and with $n=\bar\zeta/\abs\zeta$,
+$(\zeta+sn)\cdot(\zeta+sn)-q=(\zeta\cdot\zeta-q)+2\abs\zeta s+s^2n\cdot n$ has modulus at least $\sqrt{2q}\vartheta/2$ on $\abs s=\vartheta$. The maximum principle on that disc and the mean value property give $\abs{\hat U(\zeta)}^2\le C_\delta\int_{B(\zeta,\delta)}\abs{\hat g}^2$. Integrating over $\Real\zeta$, for $\abs y\le3a-\delta$,
+\[
+\int e^{2y\cdot x}\abs U^2\dd x\le C_\delta\norm{e^{3a\abs x}g}_2^2 .
+\]
+Averaging over directions of $y$ replaces $e^{2y\cdot x}$ by $\sinh(2\abs yr)/(2\abs yr)$. For small $a$ take $\delta$ proportional to $a$; finitely many steps give $S(2)<\infty$. For $a\ge2$ take $\delta=1$ and lose one more unit in the average:
+\[
+S(3a-2)\le C(1+a)^KS(a)^3 .
+\]
+With $a_k=1+3^k$ this gives $\log S(a_{k+1})\le3\log S(a_k)+C(k+1)$, so $\log S(a_k)\le C_13^k$. Therefore $\int_{\abs x>R}\abs U^2\le S(a_k)^2e^{-2a_kR}\to0$ for $R>C_1$, and $U$ has compact support.
+
+\emph{Step 6. Conclusion.} $V=(U,P)$ satisfies $\abs{\Delta V}\le C\abs V$ and vanishes on an open set. Unique continuation for this inequality (Carleman, Aronszajn \cite{Aronszajn}) gives $V\equiv0$, contradicting $m>0$.
+\end{proof}
+\begin{theorem}[Decomposition]\label{thm:decomp}
+Let $0<b<2Aq^2$.
+\begin{enumerate}
+\item $\Ee$ is strictly decreasing on $[m_*,\infty)$.
+\item For every $m>m_*$ there are finitely many masses $m_j>m_*$, $\sum_jm_j=m$, their number less than $m/m_*$, with $I(m)=\sum_jI(m_j)$ and each $I(m_j)$ attained. Every minimizing sequence has a subsequence that is asymptotic in $H^2$ to such a family of minimizers moving infinitely far apart. No part of the norm disperses. All pieces have the same multiplier $\nu\le-q$.
+\item If $m_*<m\le2m_*$, then $I(m)$ is attained, every minimizing sequence is precompact up to translations, and $I(m)<I(s)+I(m-s)$ for $0<s<m$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Suppose $\Ee(m_1)=\Ee(m_2)$, $m_*\le m_1<m_2$. Then $\Ee(m_2)<0$, so $m_1>m_*$. Let $m'$ be the least mass with $\Ee(m')=\Ee(m_2)$ and $\eta=m_2-m'>0$. Lemma~\ref{lem:extract} at $m'$ gives an attained mass $t$ with $\Ee(m')=\Ee(t)+\Ee(m'-t)$. By subadditivity $\Ee(t+\eta)+\Ee(m'-t)\ge\Ee(m'+\eta)=\Ee(m')$, so $\Ee(t+\eta)\ge\Ee(t)$. Equality follows by monotonicity, against Theorem~\ref{thm:flat}.
+
+(ii) Apply Lemma~\ref{lem:extract} repeatedly while the remaining mass $r$ has $\Ee(r)<0$. Each extracted mass exceeds $4\sqrt q/\gamma$ by Theorem~\ref{thm:bracket}, so the process stops, with $\Ee(m)=\sum\Ee(m_j)$ and $m=r+\sum m_j$. If $r>0$, subadditivity gives $\Ee(m)\ge\Ee(m-r)$, against (i). If some $\Ee(m_j)=0$, the same argument with $m_j$ in place of $r$ gives a contradiction. So $m_j>m_*$. Transferring a small norm between two pieces, or from a piece to dilute packets, shows that the multipliers agree and $\nu\le-q$.
+
+(iii) By (ii) there is one piece. An equality $I(m)=I(s)+I(m-s)$ would need both $s,m-s>m_*$ by (i), which is impossible.
+\end{proof}
+\begin{remark}[Neutral waves and the cutoff]
+The earlier neutral counterexample $U=\sqrt3e^{ix}$ on a torus, with $A=4$, $b=1/10$ and offset $9/20$, is a saddle of $F+hM$ in the amplitude direction. It concerns unconstrained variations and has infinite norm on $\R^3$. It limits dynamical stability. It does not affect Theorem~\ref{thm:decomp}. No spectral cutoff enters this section. Band-limited infima converge to $I(m)$ from above as the cutoff is removed because band-limited fields are dense and $F$ is continuous on $H^2$.
+\end{remark}
+
+\section{Two kinds of onset}
+\begin{theorem}\label{thm:onset}
+Either $m_*=4/(\sqrt q\gamma)$, or $m_*<4/(\sqrt q\gamma)$ and $I(m_*)=-qm_*$ is attained by a nonzero field. In the second case the maximum amplitudes of minimizers stay bounded away from zero as $m\downarrow m_*$.
+\end{theorem}
+\begin{proof}
+Let $m_n\downarrow m_*$ with minimizers $U_n$. If $\sup\abs{U_n}\to0$ along a subsequence, Lemma~\ref{lem:interp} and \eqref{eq:crit} give, for each $a<1+A$, $0>\Ee(U_n)\ge\bigl(a-(\gamma+o(1))m_n/(4\sqrt q)\bigr)\norm{z_n}_2^2$. Hence $m_*\ge4a\sqrt q/\gamma$ for all such $a$, and equality holds in the upper bound. Otherwise extract a weak limit $v\ne0$ of mass $t\le m_*$ as in Lemma~\ref{lem:extract}: $0\ge\Ee(v)+\Ee(m_*-t)=\Ee(v)\ge0$. If $t<m_*$ then $v$ sits on a flat piece, against Theorem~\ref{thm:flat}. So $t=m_*$.
+\end{proof}
+\begin{theorem}\label{thm:first}
+Fix $\beta\in(0,2)$ and let $b=\beta/A$. There are $C,A_0$ depending on $\beta$ such that $m_*\le CA(\log A)^3$ for $A\ge A_0$, whereas $4/(\sqrt q\gamma)\sim4A^{3/2}/(1-\beta/2)$. So for large $A$ the onset has finite amplitude.
+\end{theorem}
+\begin{proof}
+Put $u=\sqrt Av$, $s=\abs v^2$. Then $F(u)/A=\int(1+(A^{-1}+s)^{-1})\abs{\Delta v}^2-2\abs{\nabla v}^2+\tfrac\beta2s^2$. For small $s_0>0$ the bulk energy per volume $s_0[-s_0/(1+s_0)+\beta s_0/2]$ is negative. Take $v=\sqrt{s_0}h(r)e^{ikx_1}$ with the optimal $k$, $h=1$ on $B_R$ and $h$ decaying like $e^{-(r-R)}$ with $\abs{h'},\abs{h''}\le Ch$. Outside $B_R$ the stiffness term is at most $C\min(1,Ae^{-2(r-R)})$, so the edge costs at most $CR^2\log A$ when $R\ge\log A$. With $R=C'\log A$ and $C'$ large, $F(u)\le-c_0AR^3$ while $qM(u)\le CR^3$. So $\Ee(u)<0$ at $M(u)\le CAR^3$.
+\end{proof}
+Certified examples from rational trial fields: at $A=300$, $b=10^{-4}$ binding holds at $0.950$ of $4/(\sqrt q\gamma)$; at $A=1000$ it holds at $0.700$ ($b=10^{-5}$) and $0.650$ ($b=10^{-4}$). At $A=4$, $b=0.1$, radial minimization on balls of radius $60$, $120$ and $240$ finds binding from $1.486$, $1.288$ and $1.175$ times $81.31$, with central density halving at each doubling, and none below $81.31$. We therefore expect $m_*=4/(\sqrt q\gamma)$ there. This is numerical and restricted to radial fields.
+
+\section{Splitting, fragmentation and metastability}
+\begin{proposition}[Certified radial splitting]\label{prop:split}
+At $A=4$, $b=1/10$ there are explicit radial fields $T,V$ with rational data, $M(T)=599.9298\ldots$, $M(V)=1200.2161\ldots$, $F(T)=-142.93363\ldots$ and $F(V)=-280.42996\ldots$. Two distant copies of $T$ and a dilute remainder reach $-285.938\ldots$ at the mass of $V$. Hence $V$ is not a global minimizer.
+\end{proposition}
+This says that one radial droplet of mass about 1200 loses to two of mass about 600. It does not say that unrestricted minimizers fragment. A nonradial axisymmetric field of mass 1200 has numerical energy per norm $-0.2651$, below the radial value $-0.234$ and below the two-droplet value $-0.238$.
+
+\begin{proposition}\label{prop:records}
+$J(m)\to e_s=\inf J$ and $e_s$ is not attained. There are arbitrarily large masses with $J(m)<J(s)$ for all $s<m$. At each of them subadditivity is strict and a global minimizer exists. If $J$ is strictly decreasing on $(m_*,\infty)$, no mass fragments. A sufficient condition is that at every minimizer
+\[
+\frac b2\int\rho^2<A\int\frac{\rho\abs{\Delta U}^2}{(1+\rho)^2}.
+\]
+\end{proposition}
+\begin{proof}
+Large balls at density $r_s$ give the limit. Attainment of $e_s$ would force $\rho\equiv r_s$ on the support in \eqref{eq:square}, impossible for a continuous nonzero $L^2$ field. A continuous function above its limiting infimum has unbounded record points; at a record, $sJ(s)+(m-s)J(m-s)>mJ(m)$. Pairing the equation with $u$ gives $\nu M-F=\tfrac b2\int\rho^2-A\int\rho\abs{\Delta U}^2/(1+\rho)^2$. If this is negative, scaling the amplitude gives upper right derivative of $J$ at most $(\nu-J)/m<0$, and a continuous function with this property at every point is strictly decreasing. At fragmented masses apply the bound to one of the pieces, which share $\nu$ and satisfy $\nu<J(m_j)$ for each $j$.
+\end{proof}
+Numerically the lowest energies found per norm are $-0.238$, $-0.265$, $-0.283$, $-0.301$, $-0.313$ and $-0.319$ at masses $600$, $1200$, $2400$, $4800$, $12000$ and $18000$. These come from finite grids and a limited search. The decreasing sequence is consistent with coalescence and not with fragmentation.
+
+\begin{proposition}[Angular momentum gives no protection]\label{prop:ang}
+Let $L_3(u)=\Imag\int\bar u\,\partial_\phi u$. For every real $\ell$ and $m>0$, $\inf\{F(u):M(u)=m,\,L_3(u)=\ell\}=I(m)$.
+\end{proposition}
+\begin{proof}
+Take a compactly supported near-minimizer of mass $m-\epsilon$. Add two packets with a fixed compact envelope, mass $\epsilon/2$ each, carriers $\kappa e_1$ and $-\kappa e_1$, centred at $D_1e_2$ and $D_2e_2$, far from the first field and each other. Their energy is $O(\epsilon)$ and their angular momentum is $-\tfrac12\epsilon\kappa(D_1-D_2)+O(\epsilon)$, continuous in $D_1$ and $D_2$. Choose $D_1,D_2$ to reach $\ell$ exactly and let $\epsilon\to0$.
+\end{proof}
+\begin{proposition}[Neutral states]\label{prop:neutral}
+Let $H_0=F+hM$.
+\begin{enumerate}
+\item If $h\ge-e_s$ then $H_0(u)>0$ for all $u\ne0$. If $h<-e_s$ then $\inf H_0=-\infty$. So no nonzero static state of a neutral second-order theory is an absolute energy minimum.
+\item A nonzero stationary $H^2$ field with $G(U)=\nu U$ has
+\[
+-\nu\le w(A,b):=\sup_{r\ge0}\Bigl[\frac{(1+r)^2}{(1+r)^2+A}-br\Bigr].
+\]
+\item If $U$ is a neutral local minimum of $H_0$, then $b\int\rho^2\ge2A\int\rho\abs{\Delta U}^2(1+\rho)^{-3}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is \eqref{eq:square}, nonattainment, and large balls. (ii) Pair with $U$: the density is $(1+\tfrac A{(1+\rho)^2})\abs{\Delta U}^2+2\Real\bar U\Delta U+b\rho^2$. Minimize over $\Delta U$. (iii) is the second derivative along $\sqrt tU$.
+\end{proof}
+
+\section{Evolution}
+Write $G=\delta F/\delta\bar u=\Delta(c\Delta u)+2\Delta u+(c'\abs{\Delta u}^2+b\rho)u$. The static functional does not fix a time law.
+\begin{theorem}[Descent flow]\label{thm:flow}
+For $u_0\in H^2(\R^3)$, $m=M(u_0)>0$, the equation
+\[
+u_t=-(G(u)-\nu(u)u),\qquad\nu(u)=m^{-1}\Real\langle G(u),u\rangle,
+\]
+has a unique global solution in $C([0,\infty);H^2)\cap L^\infty(0,\infty;H^2)\cap L^2_{loc}([0,\infty);H^4)$ with $u_t\in L^2(0,\infty;L^2)$. It preserves $M$, satisfies $F(u(t))+2\int_0^t\norm{u_t}_2^2=F(u_0)$, and depends continuously on $u_0$ in $L^2$ on bounded subsets of $H^2$. There is a sequence $t_n\to\infty$ along which $G(u)-\nu u\to0$ in $L^2$.
+\end{theorem}
+\begin{proof}
+\emph{Uniform bound.} In $H^2$ balls, $\norm{\nabla\Delta u}_3\le C\norm{\Delta u}_{H^2}^{3/4}$, $\norm{\Delta u}_4^2\le C\norm{\Delta u}_{H^2}^{3/4}$ and $\norm{\abs{\nabla u}^2\Delta u}_2\le C\norm{\Delta u}_{H^2}^{1/2}$. Let $P_\Lambda$ project on $\abs k\le\Lambda$ and $u=P_\Lambda u$. Pairing $P_\Lambda G(u)$ with $\Delta^2u$ and using $c\ge1$ gives
+\begin{equation}\label{eq:h4}
+\norm u_{H^4}\le C(1+\norm{P_\Lambda G(u)}_2),
+\end{equation}
+with $C$ depending only on the $H^2$ norm.
+
+\emph{Approximation.} The projected equation is a locally Lipschitz ordinary differential equation on $P_\Lambda L^2$. It preserves $M$ and decreases $F$, so its $H^2$ norm is bounded and it is global. Integrating the energy law and \eqref{eq:h4} bounds $u_\Lambda$ in $L^2(0,T;H^4)$ uniformly.
+
+\emph{Differences.} Let $w=u-v$ for two such solutions. By $c\ge1$ and Young,
+\[
+\frac{\dd}{\dd t}\norm w_2^2\le-\norm{\Delta w}_2^2+C\int\abs w^2(\abs{\Delta u}^2+\abs{\Delta v}^2)+C\norm w_2^2(1+\norm{\Delta v}_4^2).
+\]
+The multiplier difference obeys $\abs{\nu(u)-\nu(v)}\le C\norm{\Delta w}_2+C\norm w_2(1+\norm{\Delta v}_4^2)$ and is absorbed. By $\norm w_4^2\le C\norm w_2^{5/4}\norm w_{H^2}^{3/4}$ the integral is at most $\tfrac14\norm{\Delta w}_2^2+C\norm w_2^2(1+\norm{\Delta u}_4+\norm{\Delta v}_4)^{16/5}$, and the last factor is $O(1+\norm\cdot_{H^4}^{6/5})$, integrable in time. For different cutoffs $\Lambda<\Lambda'$ the extra terms are $O(\Lambda^{-4})$ in $L^1(0,T)$. Gronwall gives a Cauchy sequence in $C([0,T];L^2)\cap L^2(0,T;H^2)$, the limit equation, uniqueness and dependence on data. The limit lies in $L^2H^4\cap H^1L^2\subset C([0,T];H^2)$, which justifies the energy identity. The last claim follows from $u_t\in L^2(0,\infty;L^2)$.
+\end{proof}
+This is P09's postulated descent. It is parabolic, has no finite propagation speed, and is not implied by the functional. For the phase law $iu_t=G$ and the wave law $u_{tt}+G+hu=0$ the earlier local theorems and continuation criteria stand; their unconditional global strong existence in energy space is open.
+
+\subsection*{Linear propagation}
+Consider an inertia with symbol $Z(k^2)>0$, energy $\int Z\abs{\hat u_t}^2+F+hM$, and vacuum stiffness $D(s)=h-2s+(1+A)s^2$, $s=k^2$. Its frequencies are $\omega^2=D/Z$.
+\begin{theorem}\label{thm:symbol}
+Let $h>q$, so $D>0$ on $s\ge0$. Suppose $D/Z$ is locally bounded with polynomial growth. The linear flow has finite propagation speed if and only if $D/Z=\alpha+v^2s$ with $\alpha,v^2\ge0$, that is
+\[
+Z=\frac{D(s)}{\alpha+v^2s}.
+\]
+If $v>0$ no polynomial $Z$ has this form. So a local spatial inertia cannot give a propagating Klein--Gordon law.
+For $v=0$ the choice $Z=D/\alpha$ is local, but every mode then has the same frequency and nothing propagates.
+\end{theorem}
+\begin{proof}
+Let $\Omega=D/Z$. For compactly supported data at rest, $u_{tt}(0)=-\Omega(-\Delta)u_0$ is supported in $\supp u_0$. A translation-invariant operator with this property has a kernel supported at the origin, so $\Omega$ is a polynomial. The kernel of $\cos(t\sqrt\Omega)$ is supported in $\abs x\le v_0t$ and its transform is bounded on $\R^3$, so $\abs{\cos(t\sqrt{\Omega(\zeta)})}\le e^{v_0t\abs{\Imag\zeta}}$ and $\abs{\Imag\sqrt\Omega}\le v_0\abs{\Imag\zeta}$ for all $t$. At $\zeta=(k+i\epsilon)e_1$ this bounds $\abs{\dd\sqrt\Omega/\dd k}$ by $v_0$, so the degree of $\Omega$ in $s$ is at most one. Positivity gives the signs. The converse is Klein--Gordon. If $Z$ were a polynomial then $D$ would vanish at $s=-\alpha/v^2\le0$, but $D>0$ there.
+\end{proof}
+The nonlocal choice $Z=D(-\Delta)/(v^2(\mu^2-\Delta))$ has positive energy when $h>q$, leaves $F$ untouched, and has exact Klein--Gordon vacuum dispersion. It is unique up to the two constants. It is also of second order at high frequency, so the full equation
+\begin{equation}\label{eq:nonlocal}
+u_{tt}+v^2(\mu^2-\Delta)u+Z^{-1}N_1'(u)=0,\qquad N_1'(u)=-A\Delta(p\Delta u)-Ap'\abs{\Delta u}^2u+b\rho u,
+\end{equation}
+is quasilinear of wave type with principal speed squared $v^2c(\rho)/c(0)\le v^2$.
+\begin{proposition}\label{prop:nonlocal}
+Let $h>q$.
+\begin{enumerate}
+\item Eq.~\eqref{eq:nonlocal} is locally well posed in $H^\sigma\times H^{\sigma-1}$ for integer $\sigma\ge4$, and conserves energy, the charge $-2\Imag\langle Zu_t,u\rangle$ and momentum. For $h>-e_s$ the energy controls $H^2\times H^1$.
+\item It does not have finite propagation speed. There are data $u_0\in C_c^\infty$, $u_t(0)=0$, whose solution is nonzero at arbitrarily small times outside every bounded set.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $\Lambda=(1-\Delta)^{1/2}$ and $s=\sigma-2$. Use the energy $\norm{Z^{1/2}\Lambda^su_t}_2^2+\int c(\rho)\abs{\Delta\Lambda^su}^2+K\norm u_2^2$. Its time derivative contains $\int c'\rho_t\abs{\Delta\Lambda^su}^2$, bounded since $u_t\in L^\infty$; the commutator $\langle\nabla[\Lambda^s,c]\Delta u,\nabla\Lambda^su_t\rangle$, bounded by $\norm{\nabla c}_\infty\norm{\Delta u}_{H^s}+\norm c_{H^{s+1}}\norm{\Delta u}_\infty$ times $\norm{u_t}_{H^{s+1}}$; and lower-order terms. Since $\sigma>7/2$ these close. Frequency truncation gives existence, and the same estimate at $s=0$ gives uniqueness and continuity in the usual way. The invariants follow from phase and translation symmetry and energy pairing. The last claim is \eqref{eq:square}.
+(ii) $u_{tt}(0)=-v^2(\mu^2-\Delta)u_0-Z^{-1}N_1'(u_0)$. If this had compact support then $\widehat{N_1'(u_0)}$ would vanish on $\{D(\zeta\cdot\zeta)=0\}$, which is nonempty and nonreal, because $D$ has no factor in common with $\mu^2+s$. Take $u_0=\epsilon_1\psi(x/\epsilon_2)$, $\psi\ge0$. For fixed $\zeta$ in that set, the cubic part contributes $-A\epsilon_1^3\epsilon_2^{-1}\int\psi(\Delta\psi)^2(1+O(\epsilon_2))$, which is nonzero for small $\epsilon_2$, and the higher part is $O(\epsilon_1^5)$. So $u_{tt}(0)$ is real analytic and nonzero off the support, and Taylor's formula in time finishes the argument.
+\end{proof}
+
+\subsection*{Several fields}
+\begin{theorem}[Inertia bound]\label{thm:inertia}
+Let a quadratic theory for $\Phi=(u,\chi_1,\dots,\chi_N)$ have Fourier symbols $M_k,K_k>0$ in the energy $\tfrac12\dot\Phi^*M_k\dot\Phi+\tfrac12\Phi^*K_k\Phi$. Let the static response of $u$ after eliminating $\chi$ be $D(k^2)$, let $Z(k)=1/(M_k^{-1})_{uu}$, and suppose all squared frequencies are at most $\alpha+v^2k^2$. Then
+\[
+Z(k)\ge\frac{D(k^2)}{\alpha+v^2k^2}.
+\]
+In particular $Z(k)\to\infty$ at least like $(1+A)k^2/v^2$. A canonical local field, for which $Z$ is constant, is excluded. Independently of any frequency bound, a positive energy with at most two spatial derivatives has $D_{\rm red}(k)\le(K_k)_{uu}\le C(1+k^2)$ and cannot reproduce $D$.
+\end{theorem}
+\begin{proof}
+$K_k\le(\alpha+v^2k^2)M_k$, so $K_k^{-1}\ge(\alpha+v^2k^2)^{-1}M_k^{-1}$. Take the $uu$ entry, where $(K_k^{-1})_{uu}=1/D$. The last claim is $(K^{-1})_{uu}\ge1/K_{uu}$.
+\end{proof}
+\begin{theorem}[Lorentz invariance]\label{thm:lorentz}
+Let $h>q$. No Lorentz-invariant theory with a positive two-point spectral measure for a scalar $u$ has static response $1/D(k^2)$.
+\end{theorem}
+\begin{proof}
+The response would be $\int(k^2+\mu^2)^{-1}\dd\sigma(\mu^2)$ with $\sigma\ge0$. This is nonincreasing in $k^2$, but $1/D$ increases on $[0,q]$. It also decays no faster than $1/k^2$, but $1/D\sim q/k^4$.
+\end{proof}
+The two contradictions are independent: one comes from $a_2>0$, the other from the fourth-order stiffness. Reversing the gradient sign removes only the first.
+
+\paragraph{Gauge symmetry.} Replacing $\nabla$ and $\Delta$ by covariant versions makes $F$ gauge invariant for any background potential. This is compatible with the theorems above, but not unique: terms such as $f(\rho)\abs{B}^2$ and $f(\rho)B\cdot\Imag(\overline{D u}\times Du)$ vanish without a field. For \eqref{eq:nonlocal} the operator $D/(\mu^2-\Delta)$ is defined by functional calculus of the covariant Laplacian, and the resulting charge density is nonlocal.
+
+\paragraph{Large packets.} For $q<h<-e_s$ the vacuum is linearly stable but $H_0\to-\infty$ on large balls. For $h\ge-e_s$ the energy is nonnegative. This is the $\alpha\to\infty$ limit of the condition $h\ge\lambda-\sqrt{2\lambda Ab}+\tfrac b2(1+A)$, $\lambda=(1+t)^2$, $t=(1+2\alpha)^{-1}$, found for the finite-speed two-field model in the LHC work, whose static functional equals $F$ only in that limit. This agrees with Theorem~\ref{thm:inertia}.
+
+\section{Consequences for related work}
+For $A=4$, $b=0.1$: $-e_s=0.355573$ and $w=0.504151$. The offset $h=0.362771$ used in the mass-scale study lies in $[-e_s,w]$, so its neutral states have positive energy and are allowed by Proposition~\ref{prop:neutral}, but they are not ground states. Two finite-grid stable rings in the same study, winding 15 at mass 18000 and winding 12 at mass 13200, have $-\nu\approx0.349$ and $0.354$, below $-e_s$. As neutral states they would sit in a theory whose energy is unbounded below. Positivity of the second variation therefore does not imply positivity of the energy. At mass 18000 the winding-16 ring has numerical $F/M=-0.3051$, while a zero-winding axisymmetric state of the same mass reaches $-0.3186$ on two grids. At mass 11976 the winding-12 ring has $-0.2963$ against $-0.3128$ at mass 12000. These rings are therefore not global minimizers; the winding-16 ring, whose finite-grid second variation is positive, is energetically metastable. By Proposition~\ref{prop:ang} its angular momentum does not change this. No measured mass enters any statement here.
+
+\section{Verification and open questions}
+\texttt{foundation\_checks.py} tests the algebra, the variation of \eqref{eq:april}, the Fourier integrals, \eqref{eq:slow}--\eqref{eq:growth} and the second-variation density. \texttt{threshold\_certificate.py} proves the numerical inequalities of Table~\ref{tab:low}, Proposition~\ref{prop:split} and the examples after Theorem~\ref{thm:first} in ball arithmetic. \texttt{A6Foundation.lean} proves the scalar and order-theoretic steps in Lean~4 with Mathlib: the binding criterion, the bulk minimum, Lemma~\ref{lem:interp}, first crossings, the no-split and counting steps of Theorem~\ref{thm:decomp}, inequality \eqref{eq:slow} for finite sums, and the symbol-level obstructions. The Fourier estimate, Lemma~\ref{lem:extract}, Theorem~\ref{thm:flat} and the flows are not formalized and await independent review.
+
+Open: whether $m_*=4/(\sqrt q\gamma)$ for moderate $A$; whether $J$ is decreasing for all $m>m_*$; uniqueness and shape of minimizers; whether minimizers can have $\nu=-q$ without a flat piece; global strong solutions of the phase and wave laws in energy space; a derivation of $A$, $b$, the units or the clock from independent principles.
+
+\begin{thebibliography}{9}
+\bibitem{Foschi} D.~Foschi, Global maximizers for the sphere adjoint Fourier restriction inequality, \emph{J. Funct. Anal.} 268 (2015), 690--702. arXiv:1310.2510.
+\bibitem{Aronszajn} N.~Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order, \emph{J. Math. Pures Appl.} 36 (1957), 235--249.
+\bibitem{Lions} P.-L.~Lions, The concentration-compactness principle in the calculus of variations. The locally compact case, \emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} 1 (1984), 109--145, 223--283.
+\bibitem{GOR} R.~J.~Reyes, \emph{The Geometry of Resonance}, version of 22--23 April 2025, repository commit 2551290.
+\bibitem{P09} R.~J.~Reyes, \emph{Mathematical Closure of the Curvature--Wavefield Equation}, revision of 20 August 2026.
+\end{thebibliography}
+\end{document}

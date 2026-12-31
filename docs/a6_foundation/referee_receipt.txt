@@ -1,0 +1,58 @@
+A6 internal review. Inputs and local execution only. Hosted results are tied to the pushed SHA on GitHub.
+6215b3fa37f8810515acc55912b48a8171b9ff88 Derive 3D A6 binding thresholds, compact charge intervals and global defect limits
+6724b1e5725023086b54cc81f79033b649972344 Keep constitutive dependencies readable in GitHub tables and specify interior support
+Parent #63 archive, docs/a6_foundation: python verify.py && python review_checks.py (same first 16 lines below)
+Combined #64, docs/a6_foundation: python verify.py && python review_checks.py && python threshold_checks.py <local PDF directory> && python referee_checks.py
+3.12.16 2.3.5 1.14.0 1.17.0
+exact identities 8
+32 variation error 3.07e-10, radial curvature -0.225000
+64 variation error 3e-10, radial curvature -0.225000
+128 variation error 3e-10, radial curvature -0.225000
+PASS affine inverse
+PASS carrier response
+PASS charge Hessian
+PASS mass comparison
+PASS velocity square
+PASS real Hessian
+PASS flux mismatch slope
+PASS neutral equilibrium
+PASS neutral saddle
+PASS grid 64 projected variation, symmetry, phase and wave work
+PASS grid 128 projected variation, symmetry, phase and wave work
+PASS grid 256 projected variation, symmetry, phase and wave work
+PASS two-component coercive identity
+PASS critical radial weight
+PASS radial substitution
+PASS velocity square
+PASS charged interval
+PASS two endpoints
+PASS proportional charge split
+PASS record slope
+PASS carrier force
+PASS bulk energy
+NUMERICALLY VERIFIED squared-frequency lower endpoint 8.138124867889e-5
+MATCH P02
+MATCH P04
+MATCH P08
+MATCH P09
+MATCH spectral
+PASS exact two-component variation
+PASS exact two-component Hessian
+PASS exact cubic response
+PASS jump of scalar optimal mass at charge 1
+PASS oscillatory defect and limiting feedback on four FFT grids
+PASS 32 S004 paths unchanged
+PASS 136 distinct historical Lean roots
+root list SHA256 a44ce8dcded9282e35d8514369d7e46ac29660effbb2fd7cd6a102efe2342676
+From lean/: lean ../docs/a6_foundation/A6Scalar.lean
+leanprover/lean4:v4.23.0
+'A6Referee.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Referee.chargeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Referee.chargeInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Referee.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Referee.leftSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Referee.radialWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+S004 historical roots checked by comparison only. No new S004 compilation.
+From repository root: PYTHONPATH=derivations OPENBLAS_NUM_THREADS=1 python -m pytest -q derivations
+79 passed, 1 warning, 5 subtests passed in 322.14s (0:05:22)
+The two inputs have identical derivations trees. The bare pytest invocation requires derivations on the import path for d4_binding.

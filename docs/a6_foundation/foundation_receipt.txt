@@ -1,0 +1,67 @@
+# Python 3.12, numpy 2.3.5, sympy 1.14.0, scipy 1.16.2, mpmath 1.3.0, python-flint 0.9.0; Lean 4.23.0 with Mathlib v4.23.0
+
+## python foundation_checks.py
+ok  Eq. (88): the curvature term alpha*W*psi equals -alpha*Laplacian(psi), so (88) is linear
+ok  corrected Euler-Lagrange term of Eq. (99), compact form
+ok  corrected Euler-Lagrange term of Eq. (99), all product-rule terms
+ok  printed Eq. (103) omits exactly the listed terms
+ok  the omitted terms do not vanish identically
+ok  phase-invariant additions vanish on real fields
+ok  they do not vanish on a carrier: |u|=1, k=1 gives current 1
+ok  |Lap u|^2 and (Re conj(u) Lap u)^2/|u|^2 agree on real fields only
+ok  excess over dilution in residual form
+ok  interpolated residual: the remainder is one square
+ok  G_a(0) = gamma for every a
+ok  phase-averaged second variation on a shell wave is |phi|^2 W
+ok  on-shell tail: W = -4 gamma rho + O(rho^2)
+ok  sphere constant: integral sin^4/s^2 = pi/4, hence C_E = 2 pi
+ok  radial integral and phi(tau) at q=0.2, a=0.07
+ok  sup-norm integral
+ok  radial integral and phi(tau) at q=0.5, a=2.0
+ok  sup-norm integral
+ok  shell packets beat dilution just above 4/(sqrt(q) gamma)
+ok  and do not beat it just below
+ok  shell weight derivative identity, N=10
+ok  shell weight bound |w'| <= 2 kappa sinh(alpha/2) w, N=10
+ok  shell weight derivative identity, N=25
+ok  shell weight bound |w'| <= 2 kappa sinh(alpha/2) w, N=25
+ok  addition theorem at imaginary angle: exponential growth of the limiting weight
+ok  nu M - F = B - C1 = (4/3)(K - D)
+    neutral window at A=4, b=0.1: 0.355573 <= h <= 0.504151
+ok  Mass #34 offset lies in the window
+ok  nonlocal inertia gives Klein-Gordon dispersion exactly
+ok  200 random positive pairs: reduced inertia >= reduced stiffness / top frequency^2
+29 checks passed
+
+## python threshold_certificate.py
+Lower bounds: no nonzero field of mass <= m beats or ties dilution
+certified m_* > 42 at A=4, b=1/10; unimproved 16.2623, upper 81.31156
+certified m_* > 71 at A=13/2, b=171/2000; unimproved 20.0616, upper 150.4617
+certified m_* > 34 at A=5/2, b=1/5; unimproved 20.5424, upper 71.89851
+certified m_* > 18 at A=1, b=1/10; unimproved 14.1421, upper 28.28427
+certified m_* > 228 at A=20, b=1/100; unimproved 21.6317, upper 454.2660
+Radial splitting at A=4, b=1/10
+  T: [-142.9336313 +/- 2.69e-8] [599.92981939 +/- 7.45e-9]
+  V: [-280.4299658 +/- 2.74e-8] [1200.21609757 +/- 7.83e-9]
+certified mass(V) > 2 mass(T)
+certified two copies of T plus dilute remainder reach -285.93855 < F(V) = -280.42997 at equal mass
+Finite-amplitude binding below the small-amplitude value 4/(sqrt(q) gamma)
+certified A=300, b=1/10000: E=-100.290 < 0 at m=20215.59 = 0.9500 of 21279.57
+certified A=1000, b=1/100000: E=-2261.71 < 0 at m=89212.26 = 0.7000 of 127446.1
+certified A=1000, b=1/10000: E=-1045.11 < 0 at m=86772.21 = 0.6500 of 133495.7
+
+## lake env lean A6Foundation.lean
+'A6Foundation.binding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.bulk_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.residual_interpolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.first_crossing_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.exists_first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.no_split_below_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.fragment_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.shell_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.nehari_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.no_local_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.nonlocal_inertia_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.two_derivative_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.no_monotone_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A6Foundation.affine_compliance' depends on axioms: [propext, Classical.choice, Quot.sound]
