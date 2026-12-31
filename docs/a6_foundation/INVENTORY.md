@@ -27,13 +27,23 @@ This section supersedes the verdicts below where they differ. The older text is 
 
 "Derived" means a written proof in [the manuscript](manuscript/A6_ADMISSIBLE_THEORY.pdf) ([source](manuscript/A6_ADMISSIBLE_THEORY.tex)), submitted for review. [A6Foundation.lean](A6Foundation.lean) formalizes the scalar and order-theoretic steps only. [Handoffs](HANDOFFS.md) covers Mass 34, LHC 17 and CMS 22.
 
-Mass 34 reconciliation: two of its finite-grid stable rings fail the positive-energy condition when read as neutral states.
+Mass 34 reconciliation: two of its finite-grid stable rings, read as neutral states, have offsets below the value at which the energy is nonnegative for every field. Their own energies are positive.
+
+### Corrections after 98c4aa6
+
+| Earlier statement | Correction | Places corrected |
+|---|---|---|
+| Both added complex-response terms change the energy of a plane wave | Only the current term does. The phase-Laplacian term vanishes on every plane wave | [History](HISTORICAL_DERIVATION.md), [manuscript](manuscript/A6_ADMISSIBLE_THEORY.tex) §2, [open questions](OPEN_QUESTIONS.md), [checks](foundation_checks.py) and [receipt](foundation_receipt.txt) |
+| $h\ge-e_s$ is a condition for one neutral state to have nonnegative energy | It is the condition for the energy to be nonnegative for all admissible fields | [Handoffs](HANDOFFS.md), [coefficients](ADMISSIBLE_COEFFICIENTS.md), [dynamics](DYNAMICAL_COMPATIBILITY.md), [manuscript](manuscript/A6_ADMISSIBLE_THEORY.tex) §§7–9, this file |
+
+Non-uniqueness of the complex response, the S004 obstruction and the strict binding proof do not depend on either statement and are unchanged. [Regression tests](test_corrections.py) cover both corrections.
 
 Gate changes: G3 now covers every mass in $(m_*,2m_*]$ and gives a finite decomposition above that. G4 is closed for the descent law and open for the phase and wave laws. G8 stays open, because no principle selects $A$, $b$, the complex extension or the clock.
 
 ```
 python foundation_checks.py        # symbolic and numerical checks
 python threshold_certificate.py    # interval certificates (python-flint)
+python -m unittest test_corrections # the two corrections above
 python numerical_support.py        # radial numerics
 ```
 

@@ -55,8 +55,13 @@ imG = sp.im(sp.expand(sp.conjugate(u) * du))
 real_slice = {b_: 0, b1: 0, b2: 0}
 ok("phase-invariant additions vanish on real fields",
    sp.simplify(imL.subs(real_slice)) == 0 and sp.simplify(imG.subs(real_slice)) == 0)
-ok("they do not vanish on a carrier: |u|=1, k=1 gives current 1",
-   sp.simplify(imG.subs({a: 1, b_: 0, a1: 0, b1: 1})) == 1)
+k_, X_ = sp.symbols("k X", real=True)
+carrier = {a1: -k_ * b_, b1: k_ * a, a2: -k_**2 * a, b2: -k_**2 * b_}
+ok("on a plane wave the current term is k |u|^2 and changes the energy", sp.expand(imG.subs(carrier) - k_ * rho) == 0)
+ok("on a plane wave the phase-Laplacian term Im conj(u) Lap u vanishes", sp.expand(imL.subs(carrier)) == 0)
+wave = sp.exp(sp.I * k_ * sp.sin(X_))
+ok("it does not vanish on exp(i k sin x), so the complex response stays non-unique",
+   sp.simplify(sp.diff(wave, X_, 2) / wave - (-sp.I * k_ * sp.sin(X_) - k_**2 * sp.cos(X_)**2)) == 0)
 ok("|Lap u|^2 and (Re conj(u) Lap u)^2/|u|^2 agree on real fields only",
    sp.simplify((sp.Abs(lu)**2 - sp.re(sp.expand(sp.conjugate(u) * lu))**2 / rho).subs(real_slice)) == 0)
 
@@ -153,8 +158,8 @@ ok("nu M - F = B - C1 = (4/3)(K - D)",
 rg = np.linspace(0, 50, 2000001)
 window = np.max((1 + rg)**2 / ((1 + rg)**2 + A0) - b0 * rg)
 es = 1 - np.sqrt(2 * A0 * b0) + b0 * (1 + A0) / 2
-print(f"    neutral window at A=4, b=0.1: {es:.6f} <= h <= {window:.6f}")
-ok("Mass #34 offset lies in the window", es < .3627705683884937 < window)
+print(f"    A=4, b=0.1: energy nonnegative for all fields iff h >= {es:.6f}; any neutral state has h <= {window:.6f}")
+ok("Mass #34 offset is above the all-field threshold and below the neutral-state bound", es < .3627705683884937 < window)
 
 # ---------------------------------------------------------------- clocks
 S, h, v2, mu2 = sp.symbols("S h v2 mu2", positive=True)

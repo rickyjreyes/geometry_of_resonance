@@ -8,10 +8,10 @@ The brief cites a global dissipative evolution result and a conservative action 
 
 ## Results
 
-| Law | Global existence | Conserved | Positive energy | Finite speed | Status |
+| Law | Global existence | Conserved | Energy nonnegative for every field | Finite speed | Status |
 |---|---|---|---|---|---|
-| Descent $u_t=-(G-\nu u)$ (P09) | Yes, in $H^2(\mathbb R^3)$, unique | norm | $F$ decreases | No | Unconditionally derived, but the law itself is a postulate |
-| Phase $iu_t=G$ | Local strong. Global open | norm, $F$, momentum | at fixed norm, bounded below | No | Local result unchanged |
+| Descent $u_t=-(G-\nu u)$ (P09) | Yes, in $H^2(\mathbb R^3)$, unique | norm | not applicable, $F$ decreases | No | Unconditionally derived, but the law itself is a postulate |
+| Phase $iu_t=G$ | Local strong. Global open | norm, $F$, momentum | no, but bounded below at fixed norm | No | Local result unchanged |
 | Wave $u_{tt}+G+hu=0$ | Local strong. Global open | charge, energy, momentum | iff $h\ge-e_s$ | No ($\omega^2\sim k^4$) | Local result unchanged |
 | Nonlocal inertia $Z=D(-\Delta)/(v^2(\mu^2-\Delta))$ | Local, $H^\sigma\times H^{\sigma-1}$, $\sigma\ge4$ | charge, energy, momentum | iff $h\ge-e_s$ (with $h>q$) | Linear part exactly Klein–Gordon. Full equation: No | Conditionally derived |
 
@@ -33,4 +33,4 @@ Covariant derivatives make $F$ gauge invariant. This is compatible with everythi
 
 ## Large packets
 
-For $q<h<-e_s$ the vacuum is linearly stable while large packets have energy tending to $-\infty$. At $A=4,b=0.1$ this is $0.2<h<0.35557$. For $h\ge-e_s$ the energy is nonnegative.
+For $q<h<-e_s$ the vacuum is linearly stable while large packets have energy tending to $-\infty$. At $A=4,b=0.1$ this is $0.2<h<0.35557$. For $h\ge-e_s$ the energy of every field is nonnegative. The energy of one given state can be positive on either side of this value.
