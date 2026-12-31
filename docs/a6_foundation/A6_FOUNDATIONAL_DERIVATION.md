@@ -1,5 +1,7 @@
 # Where A6 enters Wave Confinement Theory
 
+> **Correction.** The reciprocal density weight predates P09. It is in Eq. (99) of the April 2025 manuscript for real fields. P09 added the energy sign, the bare stiffness, the fixed norm and the complex form. See [historical derivation](HISTORICAL_DERIVATION.md).
+
 **Decision C for full foundational closure.** There is an exact static identity with Richard J. Reyes's P09, Definition 4.1. P09 explicitly chooses a new constitutive energy. Earlier symmetry and wavelength requirements leave infinitely many nonlinear completions. The conservative time laws add independent structure. A restricted consistent extension is constructed in [the stability analysis](A6_CONSISTENCY_AND_STABILITY.md). It does not identify the physical evolution of an untruncated ring.
 
 See [chronology](WCT_ACTION_CHRONOLOGY.md), [coefficients](FOUNDATIONAL_COEFFICIENT_LEDGER.md), [S004 comparison](S004_A6_RELATIONSHIP.md) and [inventory](INVENTORY.md). Paper identifiers follow the [source ledger](../../audit/cross_paper/SOURCE_LEDGER.json).

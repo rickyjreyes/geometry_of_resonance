@@ -4,6 +4,7 @@ Dates describe the specified version or repository event. This is a dependency c
 
 | Date | Source | Contribution and boundary |
 |---|---|---|
+| 2025-04-22/23 | The Geometry of Resonance, first preserved version, commit 2551290, Eqs. (88), (99)–(103) | Real-field $\alpha(\nabla^2\psi)^2/(\psi^2+\varepsilon)$, the earliest reciprocal density weight. (88) is linear and (103) is misprinted. See [historical derivation](HISTORICAL_DERIVATION.md) |
 | 2025-09-08, revised 2025-11-29 | P02 Phase–Flux Field §4 (8–9), DOI 10.5281/zenodo.17578766 | Complex dissipative band selection and quartic saturation |
 | 2025-10-27 | P07 Emergence of Effective Mass, appendices B.4/C | Rod reduction and winding subject to geometric inputs |
 | 2025-11-11, revised 2026-06-03 | P08/P22 Rest Energy (3.1), DOI 10.5281/zenodo.20533537 | Weighted phase locking on a supplied loop |

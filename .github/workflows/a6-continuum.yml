@@ -11,7 +11,7 @@ permissions:
 jobs:
   referee:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install numpy==2.3.5 sympy==1.14.0 scipy==1.16.2 mpmath==1.3.0
+      - run: python -m pip install numpy==2.3.5 sympy==1.14.0 scipy==1.16.2 mpmath==1.3.0 python-flint==0.9.0
       - name: Variation, compactness algebra and preservation
         working-directory: docs/a6_foundation
         run: |
@@ -28,6 +28,11 @@ jobs:
           python review_checks.py
           python threshold_checks.py
           python referee_checks.py
+      - name: Foundation checks and interval certificates
+        working-directory: docs/a6_foundation
+        run: |
+          python foundation_checks.py
+          python threshold_certificate.py
       - run: python -m unittest derivations.test_s004_closure derivations.test_s004_illposedness
       - name: Check six standalone polynomial lemmas using the pinned Lean version
         working-directory: lean
@@ -36,3 +41,12 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lean ../docs/a6_foundation/A6Scalar.lean
+      - name: Check the scalar and order-theoretic foundation theorems with pinned Mathlib
+        working-directory: lean
+        run: |
+          set -o pipefail
+          lake update
+          lake exe cache get
+          lake env lean ../docs/a6_foundation/A6Foundation.lean | tee a6-axioms.log
+          test "$(grep -c 'depends on axioms' a6-axioms.log)" -eq 14
+          ! grep -E 'sorryAx|ofReduceBool' a6-axioms.log

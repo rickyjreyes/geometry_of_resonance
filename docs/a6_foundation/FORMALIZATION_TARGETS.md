@@ -1,5 +1,7 @@
 # Independent formalization targets
 
+> **Update.** [A6Foundation.lean](A6Foundation.lean) proves the order-theoretic part of target 7 (existence of a first crossing and strict splitting there) and a pointwise version of target 1 with affine compliance as the hypothesis. It also proves obligations 1 and 2 of the pending Lean list in [the inventory](INVENTORY.md). The analytic targets 6 and 8–11 are still open.
+
 Use a fresh namespace A6Review. No declarations or axioms were added to the S004 development. Each target below is a mathematical statement, not a Lean build receipt. All Hilbert pairings are real. Use the definitions of [I, J, X](COMPACTNESS_REVIEW.md) and [B, K, V, Y](CONTINUUM_REVIEW.md).
 
 ## Scalar and finite-dimensional first

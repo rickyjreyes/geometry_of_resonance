@@ -1,5 +1,42 @@
 # A6 theorem and obstruction inventory
 
+## Current status
+
+This section supersedes the verdicts below where they differ. The older text is kept unchanged as a record.
+
+| Question | Resolution | Where |
+|---|---|---|
+| Real-field density response in the April 2025 Lagrangian | Unconditionally derived | [History](HISTORICAL_DERIVATION.md) |
+| Complex extension of that response | Underdetermined | [History](HISTORICAL_DERIVATION.md) |
+| P09 response from symmetry and limits alone | Falsified | [Selection](SELECTION_AND_RECONCILIATION.md) |
+| P09 response from three stated premises | Conditionally derived | [History](HISTORICAL_DERIVATION.md) |
+| Uncut binding criterion, threshold bracket, decomposition of minimizing sequences | Unconditionally derived | [Existence](EXISTENCE_AND_BINDING.md) |
+| Global minimizers in three dimensions | Unconditionally derived on $(m_*,2m_*]$ and at arbitrarily large masses | [Existence](EXISTENCE_AND_BINDING.md) |
+| Exact onset at $A=4,b=0.1$ | Numerically supported (81.31), rigorous bracket 42–81.312 | [Existence](EXISTENCE_AND_BINDING.md) |
+| Fragmentation at general mass | Underdetermined | [Open questions](OPEN_QUESTIONS.md) |
+| Sign conditions on the coefficients | Unconditionally derived | [Coefficients](ADMISSIBLE_COEFFICIENTS.md) |
+| Values of $A$, $b$ and the units | Underdetermined | [Coefficients](ADMISSIBLE_COEFFICIENTS.md) |
+| Global descent flow | Unconditionally derived. The law is a postulate | [Dynamics](DYNAMICAL_COMPATIBILITY.md) |
+| Unique conservative law | Falsified | [Dynamics](DYNAMICAL_COMPATIBILITY.md) |
+| Exact $F$, positive energy and a canonical local causal field together | Mathematically obstructed | [Dynamics](DYNAMICAL_COMPATIBILITY.md) |
+| Exact $F$ from a positive Lorentz-invariant theory | Mathematically obstructed | [Dynamics](DYNAMICAL_COMPATIBILITY.md) |
+
+"Derived" means a written proof in [the manuscript](manuscript/A6_ADMISSIBLE_THEORY.pdf) ([source](manuscript/A6_ADMISSIBLE_THEORY.tex)), submitted for review. [A6Foundation.lean](A6Foundation.lean) formalizes the scalar and order-theoretic steps only. [Handoffs](HANDOFFS.md) covers Mass 34, LHC 17 and CMS 22.
+
+Mass 34 reconciliation: two of its finite-grid stable rings fail the positive-energy condition when read as neutral states.
+
+Gate changes: G3 now covers every mass in $(m_*,2m_*]$ and gives a finite decomposition above that. G4 is closed for the descent law and open for the phase and wave laws. G8 stays open, because no principle selects $A$, $b$, the complex extension or the clock.
+
+```
+python foundation_checks.py        # symbolic and numerical checks
+python threshold_certificate.py    # interval certificates (python-flint)
+python numerical_support.py        # radial numerics
+```
+
+[Receipt for the first two](foundation_receipt.txt), [numerical receipt](numerical_receipt.txt).
+
+## Earlier record
+
 **C. NOT CLOSED** for the foundational route. There is a consistent restricted construction with an explicit temporal choice and Fourier cutoff. The early principles leave the constitutive law undetermined. The uncut high-regularity argument below leaves global continuation, physical selection of a clock and the stability of individual winding states unresolved.
 
 ## Continuum follow-up
