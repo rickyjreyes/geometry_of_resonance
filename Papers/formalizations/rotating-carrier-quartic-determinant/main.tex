@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{The Exact Quartic Determinant of a Rotating-Carrier Amplitude--Phase Symbol}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the exact polynomial normal form of the algebraic determinant of the rotating-carrier amplitude--phase symbol used in the corrected S004 model. Both diagonal polynomials have a common quadratic coefficient $h$, and the coupling is affine with slope $4h$. In the squared-frequency variable the determinant is quartic with leading coefficient $h^2$, independent of rotation and the lower-order inputs. We derive every coefficient directly and illustrate the nondegenerate and degenerate regimes. The formalization is a certificate of algebraic structure for a supplied symbol; it does not establish a background solution, pole stability, or a ghost-free nonlinear theory.
+\end{abstract}
+\noindent\textbf{Keywords:} polynomial determinant, rotating carrier, amplitude--phase symbol, higher derivatives, Lean 4.\\
+\textbf{MSC 2020:} 15A15, 35Q55, 68V15.
+
+\section{Scope and introduction}
+The repository \cite{source} records a two-channel symbol for a homogeneous rotating carrier. The symbol contains real parameters supplied by a model; this note takes them as independent scalars and analyzes the determinant using elementary matrix algebra \cite{horn}. We do not derive the symbol from the full action. In particular, no field equation or on-shell constraint on the coefficients is assumed. The exact expansion is useful for keeping the highest power of the squared-frequency variable visible in subsequent stability work.
+
+\section{The supplied symbol}
+Let $F,\kappa,\theta,\gamma,u,F_1,F_2,\omega,q,V_1,V_2,z$ be real numbers. Use $z$ for the squared-frequency variable, $\omega$ for the rotation rate, and $q$ for the squared spatial wavenumber variable in the application. The algebra applies to all real $q,z$ without positivity assumptions. Set $x=z+x_0$ with $x_0=\omega^2-q$. Define
+\begin{align*}
+B(z)={}&-x-V_1+F[\kappa(x^2+4\omega^2 z)
+                  +\theta q^2-\gamma q x]+u\kappa\omega^4 F_1,\\
+A(z)={}&B(z)-2u V_2+
+        4uF_1(\kappa\omega^2 x-\gamma\omega^2q/2)
+          +2u^2\kappa\omega^4 F_2,\\
+C(z)={}&-2+4F\kappa x-2F\gamma q+4uF_1\kappa\omega^2 .
+\end{align*}
+These definitions correspond to the source functions \texttt{phaseB}, \texttt{amplitudeA}, and \texttt{couplingC}. The determinant, after removing the common overall normalization in the supplied symbol, is
+\[
+D(z)=A(z)B(z)-\omega^2 z C(z)^2 .
+\]
+For $z=\nu^2$ it is the determinant of a matrix with diagonal entries $A,B$ and opposite imaginary off-diagonal entries $i\omega\nu C,-i\omega\nu C$.
+
+\begin{lemma}\label{lem:coeff}
+Set $h=F\kappa$. Then $A=h z^2+a z+b$, $B=h z^2+c z+d$, and $C=4hz+e$, where
+\begin{align*}
+c&=-1+F[\kappa(2x_0+4\omega^2)-\gamma q],\\
+d&=-x_0-V_1+F[\kappa x_0^2+\theta q^2-\gamma q x_0]
++u\kappa\omega^4 F_1,\\
+a&=c+4uF_1\kappa\omega^2,\\
+b&=d-2uV_2+4uF_1(\kappa\omega^2 x_0-\gamma\omega^2q/2)
++2u^2\kappa\omega^4 F_2,\\
+e&=-2+4F\kappa x_0-2F\gamma q+4uF_1\kappa\omega^2.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use $x^2=z^2+2x_0z+x_0^2$ in $B(z)$ and group by degree. The difference $A-B$ is an affine function in $z$ with linear coefficient $4uF_1\kappa\omega^2$, yielding $a,b$. The expression for $C$ is affine directly after substituting $x=z+x_0$.
+\end{proof}
+
+\section{Exact quartic determinant}
+\begin{theorem}\label{thm:quartic}
+For arbitrary real $h,a,b,c,d,e,\omega,z$, 
+\begin{align*}
+&(hz^2+az+b)(hz^2+cz+d)-\omega^2 z(4hz+e)^2\\
+&=h^2z^4+[h(a+c)-16\omega^2h^2]z^3\\
+&\quad+[h(b+d)+ac-8\omega^2he]z^2\\
+&\quad+[ad+bc-\omega^2e^2]z+bd.
+\end{align*}
+In particular $D$ has this form for the coefficients in Lemma~\ref{lem:coeff}.
+\end{theorem}
+\begin{proof}
+Multiply the diagonal polynomials. Their successive coefficients in descending powers of $z$ are $h^2,h(a+c),h(b+d)+ac,ad+bc,bd$. Independently,
+$\omega^2 z(4hz+e)^2=16\omega^2h^2 z^3+8\omega^2he z^2+\omega^2e^2 z$.
+Subtract the coefficients at like powers. Lemma~\ref{lem:coeff} supplies the application to the model inputs.
+\end{proof}
+\begin{corollary}\label{cor:degree}
+If $F>0$ and $\kappa>0$, then the leading coefficient is positive and the degree in $z$ is four. Substitution $z=\nu^2$ gives a polynomial of degree eight in the frequency variable $\nu$.
+\end{corollary}
+\begin{proof}
+$F\kappa>0$ implies $h^2>0$; Theorem~\ref{thm:quartic} gives the unique leading term. Substituting $\nu^2$ makes this term $h^2\nu^8$, while each other term has degree at most six.
+\end{proof}
+
+\section{Checks and implications}
+For $h=1$, $a=b=c=d=e=0$, $\omega=1$, the generic identity gives $D=z^4-16z^3$, confirming that the coupling does not cancel the quartic term. When $h=0$, the same identity reduces to $ac z^2+(ad+bc-\omega^2e^2)z+bd$; its degree is at most two. Positivity of the leading coefficient gives no assertion that all roots are real, positive, simple, or admissible. Even the exhibited first polynomial has a multiple zero root. The examples and degree statements supplement the source's coefficient identity; there is no formal assertion here about the physical modes represented by the roots. The mapping records only algebraic results.
+ 
+Physical conclusions would additionally require a derivation of $A,B,C$ from the actual action, admissibility of the rotating background, and a constraint and residue analysis. Such conditions are external to this algebraic expansion.
+
+
+\appendix
+\section{Formal statement correspondence and reproducibility}
+The source snapshot is \cite{source}. Lean and Mathlib versions are v4.23.0.
+The list below names the exported theorem declarations supporting the
+numbered statements. Supplementary observations and human-readable
+rearrangements are distinguished in the text. The formal result
+is the precise Lean statement with its premises.
+
+The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. This is evidence for the unchanged source; a fresh build is pending.
+Successful run: \url{https://github.com/rickyjreyes/geometry_of_resonance/actions/runs/45723389409}. Source: \url{https://github.com/rickyjreyes/geometry_of_resonance/tree/9c7664fe468c5081e7028a4b94bcacff35cee5e0}. A fresh root-specific axiom audit on the manuscript branch is pending at drafting time.
+
+\paragraph{Module} \url{ReleaseProofs.R46_RotatingQ5}.
+\begin{itemize}
+\item \url{ReleaseProofs.R46RotatingQ5.phaseB_quadratic}: statement~\ref{lem:coeff}. Phase diagonal.
+\item \url{ReleaseProofs.R46RotatingQ5.amplitudeA_quadratic}: statement~\ref{lem:coeff}. Amplitude diagonal.
+\item \url{ReleaseProofs.R46RotatingQ5.couplingC_linear}: statement~\ref{lem:coeff}. Affine coupling.
+\item \url{ReleaseProofs.R46RotatingQ5.generic_rotating_quartic_identity}: statement~\ref{thm:quartic}. Generic polynomial identity.
+\item \url{ReleaseProofs.R46RotatingQ5.rotatingDet_exact_quartic}: statement~\ref{thm:quartic}. Substitution of source coefficients.
+\item \url{ReleaseProofs.R46RotatingQ5.rotating_leading_coefficient_positive}: statement~\ref{cor:degree}. Positive coefficient; degree interpretation is elementary prose.
+\end{itemize}
+
+\paragraph{Verification commands.}
+From the repository root, using the pinned toolchain (the cache download
+requires network access):
+\begin{verbatim}
+cd lean
+lake update
+lake exe cache get
+lake build
+lake env lean \
+  ../Papers/formalizations/rotating-carrier-quartic-determinant/verify.lean
+\end{verbatim}
+Inspect all reported transitive axiom sets. Standard permitted dependencies
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+unresolved or extra axioms must be reported. Verify the root-specific CI
+receipt before labeling this manuscript fully verified.
+
+\paragraph{Attribution and review.}
+The mathematical results originate in the cited repository and are attributed
+to Richard J. Reyes. OpenAI ChatGPT (GPT-6.2) assisted with the present
+manuscript exposition, source comparison and typesetting. Earlier research
+model provenance is not asserted without additional records. This draft is
+prepared for author review and has not undergone independent peer review.
+\begin{thebibliography}{1}
+
+\bibitem{horn}
+Roger~A. Horn and Charles~R. Johnson.
+\newblock {\em Matrix Analysis}.
+\newblock Cambridge University Press, 2 edition, 2013.
+\newblock \url{https://doi.org/10.1017/CBO9781139020411}.
+
+\bibitem{source}
+Richard~J. Reyes.
+\newblock geometry\_of\_resonance: Lean source repository.
+\newblock
+  \url{https://github.com/rickyjreyes/geometry_of_resonance/tree/9c7664fe468c5081e7028a4b94bcacff35cee5e0},
+  2026.
+\newblock Pinned source revision.
+
+\end{thebibliography}
+\end{document}

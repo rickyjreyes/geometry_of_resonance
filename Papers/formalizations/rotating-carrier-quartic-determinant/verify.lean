@@ -1,0 +1,8 @@
+import ReleaseProofs.R46_RotatingQ5
+
+#print axioms ReleaseProofs.R46RotatingQ5.phaseB_quadratic
+#print axioms ReleaseProofs.R46RotatingQ5.amplitudeA_quadratic
+#print axioms ReleaseProofs.R46RotatingQ5.couplingC_linear
+#print axioms ReleaseProofs.R46RotatingQ5.generic_rotating_quartic_identity
+#print axioms ReleaseProofs.R46RotatingQ5.rotatingDet_exact_quartic
+#print axioms ReleaseProofs.R46RotatingQ5.rotating_leading_coefficient_positive

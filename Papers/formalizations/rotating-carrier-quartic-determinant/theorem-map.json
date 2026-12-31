@@ -1,0 +1,56 @@
+[
+  {
+    "module": "ReleaseProofs.R46_RotatingQ5",
+    "name": "ReleaseProofs.R46RotatingQ5.phaseB_quadratic",
+    "label": "lem:coeff",
+    "scope": "Phase diagonal.",
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "manuscript": "Papers/formalizations/rotating-carrier-quartic-determinant/main.tex",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0"
+  },
+  {
+    "module": "ReleaseProofs.R46_RotatingQ5",
+    "name": "ReleaseProofs.R46RotatingQ5.amplitudeA_quadratic",
+    "label": "lem:coeff",
+    "scope": "Amplitude diagonal.",
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "manuscript": "Papers/formalizations/rotating-carrier-quartic-determinant/main.tex",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0"
+  },
+  {
+    "module": "ReleaseProofs.R46_RotatingQ5",
+    "name": "ReleaseProofs.R46RotatingQ5.couplingC_linear",
+    "label": "lem:coeff",
+    "scope": "Affine coupling.",
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "manuscript": "Papers/formalizations/rotating-carrier-quartic-determinant/main.tex",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0"
+  },
+  {
+    "module": "ReleaseProofs.R46_RotatingQ5",
+    "name": "ReleaseProofs.R46RotatingQ5.generic_rotating_quartic_identity",
+    "label": "thm:quartic",
+    "scope": "Generic polynomial identity.",
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "manuscript": "Papers/formalizations/rotating-carrier-quartic-determinant/main.tex",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0"
+  },
+  {
+    "module": "ReleaseProofs.R46_RotatingQ5",
+    "name": "ReleaseProofs.R46RotatingQ5.rotatingDet_exact_quartic",
+    "label": "thm:quartic",
+    "scope": "Substitution of source coefficients.",
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "manuscript": "Papers/formalizations/rotating-carrier-quartic-determinant/main.tex",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0"
+  },
+  {
+    "module": "ReleaseProofs.R46_RotatingQ5",
+    "name": "ReleaseProofs.R46RotatingQ5.rotating_leading_coefficient_positive",
+    "label": "cor:degree",
+    "scope": "Positive coefficient; degree interpretation is elementary prose.",
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "manuscript": "Papers/formalizations/rotating-carrier-quartic-determinant/main.tex",
+    "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0"
+  }
+]
