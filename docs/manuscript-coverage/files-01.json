@@ -1,0 +1,609 @@
+[
+  {
+    "file": "lean/R54AxiomAudit.lean",
+    "blob_sha": "a7622902483cedb53f286ebf5244445d5ff52dfe",
+    "imports": [
+      "ReleaseProofs.R54_SpectralGeometricBridge"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/R54IntervalAxiomAudit.lean",
+    "blob_sha": "e73b6900cc5c5c0e0baa425fa9d71a37cf1d8e52",
+    "imports": [
+      "ReleaseProofs.R54_IntervalEnclosure"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs.lean",
+    "blob_sha": "844dc32d603182063064616846ed174bfec30b08",
+    "imports": [
+      "ReleaseProofs.R01_Geometry",
+      "ReleaseProofs.R02_Constants",
+      "ReleaseProofs.R07_PhaseFlux",
+      "ReleaseProofs.R25_ScaleWinding",
+      "ReleaseProofs.R18_FiniteScale",
+      "ReleaseProofs.R16_GhostObstruction",
+      "ReleaseProofs.R18_CanonicalObstruction",
+      "ReleaseProofs.R18_Classification",
+      "ReleaseProofs.R18_ExactMinimizer",
+      "ReleaseProofs.R18_Admissibility",
+      "ReleaseProofs.R18_F1ToF2",
+      "ReleaseProofs.R18_Boundaries",
+      "ReleaseProofs.R18_Onset",
+      "ReleaseProofs.R16_CompletionClasses",
+      "ReleaseProofs.R16_EnergyAndConstraints",
+      "ReleaseProofs.R16_AuxiliaryEquivalence",
+      "ReleaseProofs.R16_TwoFieldAffineObstruction",
+      "ReleaseProofs.R16_FiniteComponentAffine",
+      "ReleaseProofs.R16_LinearConstraintObstruction",
+      "ReleaseProofs.R16_TwoConstraintClassification",
+      "ReleaseProofs.R16_OstrogradskyClass",
+      "ReleaseProofs.R16_PaisUhlenbeck",
+      "ReleaseProofs.R16_FirstOrderCandidate",
+      "ReleaseProofs.R13_ScaleFreedom",
+      "ReleaseProofs.R45_NonlinearBridgeObstructions",
+      "ReleaseProofs.R46_RotatingQ5",
+      "ReleaseProofs.S004Regularity",
+      "ReleaseProofs.S004ChargeFibre",
+      "ReleaseProofs.R16_LinearModeReduction",
+      "ReleaseProofs.R16_LinearTrajectoryEnergy",
+      "ReleaseProofs.S004ChargeNoGo",
+      "ReleaseProofs.S004RegularConstraints",
+      "ReleaseProofs.S004NodalPrimary",
+      "ReleaseProofs.S004NodalEnergyObstruction",
+      "ReleaseProofs.S004NodalHolonomic",
+      "ReleaseProofs.S004NodalShiftClassification",
+      "ReleaseProofs.S004NodalAccelerationConsistency",
+      "ReleaseProofs.R54_SpectralGeometricBridge",
+      "ReleaseProofs.R54_IntervalEnclosure",
+      "ReleaseProofs.S004CharacteristicCone",
+      "ReleaseProofs.S004NodalDiracClosure",
+      "ReleaseProofs.S004CoefficientFamily",
+      "ReleaseProofs.S004HarmonicGhostForcing",
+      "ReleaseProofs.S004ScopedNoGo",
+      "ReleaseProofs.S004StratifiedConstraint",
+      "ReleaseProofs.S004ResonanceCertificate",
+      "ReleaseProofs.S004Issue53Interface",
+      "ReleaseProofs.S004LocalizedHadamard"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R01_Geometry.lean",
+    "blob_sha": "d84eb463efe51ebd9968665deebbc56d3b7f02de",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": [],
+    "related_release_doi_candidate": "10.5281/zenodo.15644222"
+  },
+  {
+    "file": "lean/ReleaseProofs/R02_Constants.lean",
+    "blob_sha": "5257203f2068cd88de435067029886922e52ceb5",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": [],
+    "related_release_doi_candidate": "10.5281/zenodo.15596159"
+  },
+  {
+    "file": "lean/ReleaseProofs/R07_PhaseFlux.lean",
+    "blob_sha": "820c0d0d62d51adc21ba8596f78c8a01c613e0c4",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": [],
+    "related_release_doi_candidate": "10.5281/zenodo.17578766"
+  },
+  {
+    "file": "lean/ReleaseProofs/R13_ScaleFreedom.lean",
+    "blob_sha": "3f0ae0899c745c121cd297845954849ff31b312b",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_AuxiliaryEquivalence.lean",
+    "blob_sha": "15bcfbf0b8756745ed790b12c1fbc28c2535b815",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_EnergyAndConstraints"
+    ],
+    "lexical_declarations": 17,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_CompletionClasses.lean",
+    "blob_sha": "1cb91e91a6d20bcd19f4cf9029f2aa229558c96b",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_GhostObstruction",
+      "ReleaseProofs.R18_CanonicalObstruction"
+    ],
+    "lexical_declarations": 14,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_EnergyAndConstraints.lean",
+    "blob_sha": "e996102f17da290e7fbf728ffc4902c88af5ce29",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_CompletionClasses"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_FiniteComponentAffine.lean",
+    "blob_sha": "f65df2434c1dd1d96c8a242b3afc281066add77c",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_TwoFieldAffineObstruction"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_FirstOrderCandidate.lean",
+    "blob_sha": "b2fe3a6090befe07302b6006abf224c218033fbf",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_PaisUhlenbeck"
+    ],
+    "lexical_declarations": 14,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_GhostObstruction.lean",
+    "blob_sha": "d9e5ca9652ec0312920e002515c9db0ae328ad6f",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_FiniteScale"
+    ],
+    "lexical_declarations": 15,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_LinearConstraintObstruction.lean",
+    "blob_sha": "55e263a37bd1b33c31ccbd66dc405ed5283c933b",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_TwoFieldAffineObstruction"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_LinearModeReduction.lean",
+    "blob_sha": "ea78a43c4cf763fd381fc6bf8af949880afbd1a5",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_PaisUhlenbeck"
+    ],
+    "lexical_declarations": 24,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_LinearTrajectoryEnergy.lean",
+    "blob_sha": "fb9e34117018e40013c76fa9ad9264c395fcf156",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_LinearModeReduction"
+    ],
+    "lexical_declarations": 13,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_OstrogradskyClass.lean",
+    "blob_sha": "c05ebc6c2a1fee17b5ab09ada8f6effdf8b57ef4",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 27,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_PaisUhlenbeck.lean",
+    "blob_sha": "9e92729d01b74e5f42be88a981452f0267a24460",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_FiniteScale"
+    ],
+    "lexical_declarations": 21,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_TwoConstraintClassification.lean",
+    "blob_sha": "4f68b76bf1e253e65983b691aa5aec2a14a4c59e",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_LinearConstraintObstruction"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R16_TwoFieldAffineObstruction.lean",
+    "blob_sha": "2ea18e0b86fdd812889d762f7fa6465d7f3c9e00",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_AuxiliaryEquivalence"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_Admissibility.lean",
+    "blob_sha": "c98e853be338ce3391945d29f4b5af71799b3bcd",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_ExactMinimizer"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_Boundaries.lean",
+    "blob_sha": "60e81508da502d08413ce4ce3db0edf4d2cc7ec4",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_F1ToF2"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_CanonicalObstruction.lean",
+    "blob_sha": "d319020e99b526a500d170a62b52f1b889142e31",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_FiniteScale"
+    ],
+    "lexical_declarations": 8,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_Classification.lean",
+    "blob_sha": "2ad897bcff6b85ff38b42b0523e6c0b4237462b7",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_CanonicalObstruction"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_ExactMinimizer.lean",
+    "blob_sha": "90fbcdda58749cf62276c3d9c6f7c294c0be2704",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_Classification"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_F1ToF2.lean",
+    "blob_sha": "9308544a09ef8c2d1be1cd52bfe759a8cd0a55a2",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_Admissibility"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_FiniteScale.lean",
+    "blob_sha": "ef5f42ed5e542676915d2072ad1ad7a6d94cf8d1",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 24,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R18_Onset.lean",
+    "blob_sha": "c5e136875f786681cc9c9cad0719252563975b86",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_Boundaries"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R25_ScaleWinding.lean",
+    "blob_sha": "0a0c72b2946b3272531982f20937fe18752c2f0a",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R45_NonlinearBridgeObstructions.lean",
+    "blob_sha": "ffed462152b90e5204dd595de6a1c81287cc59c7",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "blob_sha": "4f86b22315ae23af03b6c90582f7d0c5d481ad8c",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 17,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R54_IntervalEnclosure.lean",
+    "blob_sha": "1e2d4b503b36beeb95379d87226cda72a1caa0ee",
+    "imports": [
+      "ReleaseProofs.R54_SpectralGeometricBridge"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/R54_SpectralGeometricBridge.lean",
+    "blob_sha": "37aa212a2cfe9befb7564babc22e9c0f5830e42e",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R13_ScaleFreedom"
+    ],
+    "lexical_declarations": 8,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "blob_sha": "b940b9a690e838f9305ce9dc0259dc41373e79c1",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 47,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004ChargeFibre.lean",
+    "blob_sha": "35c41d0c6a6303b637cf34ea0f557c2439505280",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004Regularity"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004ChargeNoGo.lean",
+    "blob_sha": "40d5e6d28ccb8732b2cd6fb9b9c35cf9773b7a50",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004ChargeFibre",
+      "ReleaseProofs.S004Regularity"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004CoefficientFamily.lean",
+    "blob_sha": "a25f12dbc05f6662b84ff9e3a92373ecc3d72784",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_EnergyAndConstraints",
+      "ReleaseProofs.S004CharacteristicCone",
+      "ReleaseProofs.R18_FiniteScale"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004HarmonicGhostForcing.lean",
+    "blob_sha": "8d88bb9352a41780a22d91cbe290584e60cdb887",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_PaisUhlenbeck",
+      "ReleaseProofs.S004CharacteristicCone"
+    ],
+    "lexical_declarations": 16,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004Issue53Interface.lean",
+    "blob_sha": "00049f966b4ef424c1e7656af34b8b44812bec9b",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004ScopedNoGo",
+      "ReleaseProofs.S004StratifiedConstraint",
+      "ReleaseProofs.S004ResonanceCertificate",
+      "ReleaseProofs.S004LocalizedHadamard"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004LocalizedHadamard.lean",
+    "blob_sha": "9a73aa08e3a723ffd4ef95ee57440a7b81f572ed",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004CharacteristicCone"
+    ],
+    "lexical_declarations": 27,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004NodalAccelerationConsistency.lean",
+    "blob_sha": "a4595c440442d0503d782bb8dceb451ea77136b4",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004NodalHolonomic",
+      "ReleaseProofs.S004NodalPrimary"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004NodalDiracClosure.lean",
+    "blob_sha": "c54ad6901d261981ed64ee87ae1fb4bad4fbf183",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_GhostObstruction",
+      "ReleaseProofs.S004NodalHolonomic",
+      "ReleaseProofs.S004NodalShiftClassification"
+    ],
+    "lexical_declarations": 28,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004NodalEnergyObstruction.lean",
+    "blob_sha": "fb3b7e0ba73cf2327ddfbe1a23234a086604fea7",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004NodalPrimary",
+      "ReleaseProofs.R16_OstrogradskyClass"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004NodalHolonomic.lean",
+    "blob_sha": "5e0f4b0aaf246ccaed5c5d7fa2372e8376c1fda4",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004NodalEnergyObstruction",
+      "ReleaseProofs.S004NodalPrimary"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004NodalPrimary.lean",
+    "blob_sha": "ea2cb34bb77f08dfe45a78fc43ed19fc54724469",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004Regularity",
+      "ReleaseProofs.R16_OstrogradskyClass"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004NodalShiftClassification.lean",
+    "blob_sha": "967c7fab47fb6d5a2bd5ef8cf68243bb2775e9a9",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004NodalHolonomic",
+      "ReleaseProofs.S004NodalEnergyObstruction"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004RegularConstraints.lean",
+    "blob_sha": "301326a8b53e2d428cc5ba0cac99bf124747b4fe",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004ChargeNoGo",
+      "ReleaseProofs.R16_OstrogradskyClass"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004Regularity.lean",
+    "blob_sha": "31854c82dfa27d771c40d8f9271d23cdf9af922a",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R16_GhostObstruction",
+      "ReleaseProofs.R16_EnergyAndConstraints",
+      "ReleaseProofs.R16_OstrogradskyClass"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004ResonanceCertificate.lean",
+    "blob_sha": "994db1f67ce3168e75e28a90f07d78c6c6cff59e",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.R18_FiniteScale",
+      "ReleaseProofs.R16_PaisUhlenbeck",
+      "ReleaseProofs.R16_GhostObstruction",
+      "ReleaseProofs.S004CharacteristicCone",
+      "ReleaseProofs.S004HarmonicGhostForcing"
+    ],
+    "lexical_declarations": 26,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004ScopedNoGo.lean",
+    "blob_sha": "455f8a871a07f7862faf992900bd424140a3162d",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004RegularConstraints",
+      "ReleaseProofs.S004ChargeNoGo",
+      "ReleaseProofs.S004CharacteristicCone",
+      "ReleaseProofs.S004NodalDiracClosure",
+      "ReleaseProofs.S004CoefficientFamily",
+      "ReleaseProofs.S004LocalizedHadamard"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/ReleaseProofs/S004StratifiedConstraint.lean",
+    "blob_sha": "98cf9161324cc2055ec88645698b9839c1173af3",
+    "imports": [
+      "Mathlib",
+      "ReleaseProofs.S004NodalDiracClosure",
+      "ReleaseProofs.S004ChargeFibre"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/S004RegularAxiomAudit.lean",
+    "blob_sha": "08ced17092f805662cc03115e030d9aaf3c04e32",
+    "imports": [
+      "ReleaseProofs.S004StratifiedConstraint",
+      "ReleaseProofs.S004ResonanceCertificate",
+      "ReleaseProofs.S004Issue53Interface",
+      "ReleaseProofs.S004LocalizedHadamard",
+      "ReleaseProofs.S004CharacteristicCone",
+      "ReleaseProofs.S004NodalDiracClosure",
+      "ReleaseProofs.S004CoefficientFamily",
+      "ReleaseProofs.S004HarmonicGhostForcing",
+      "ReleaseProofs.S004ScopedNoGo",
+      "ReleaseProofs.S004NodalPrimary",
+      "ReleaseProofs.S004NodalEnergyObstruction",
+      "ReleaseProofs.S004NodalHolonomic",
+      "ReleaseProofs.S004NodalAccelerationConsistency",
+      "ReleaseProofs.S004NodalShiftClassification",
+      "ReleaseProofs.S004RegularConstraints",
+      "ReleaseProofs.S004ChargeNoGo"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/lakefile.lean",
+    "blob_sha": "a518b920191ed6d8c17627c61d5fe61578346a67",
+    "imports": [
+      "Lake"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  }
+]

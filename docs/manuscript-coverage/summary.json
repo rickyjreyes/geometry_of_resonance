@@ -1,0 +1,53 @@
+{
+  "repository": "geometry_of_resonance",
+  "source_commit": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+  "comparison_receipt": {
+    "name": "Release Lean proofs",
+    "sha": "1877a5e3394877feb41c730eb6716714e4f51fb0",
+    "id": 45723389409,
+    "url": "https://github.com/rickyjreyes/geometry_of_resonance/actions/runs/45723389409",
+    "changed": []
+  },
+  "lean_files": 53,
+  "lexical_declarations": 528,
+  "coverage_classes": {
+    "unreviewed": 522,
+    "new-root-mapped": 6
+  },
+  "theorem_lemma_source_count": 404,
+  "marker_files": 0,
+  "new_mapped_roots": 6,
+  "existing_tex": [],
+  "existing_pdf_paths_including_mirrors": [
+    "Papers/Reyes - 2025 - Discrete Wave-Constrained Computation and Classical Complexity Turing Equivalence for  and .pdf",
+    "Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf",
+    "Papers/Reyes - 2025 - Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory.pdf",
+    "Papers/Reyes - 2025 - JUNO Energy Resolution and Detectability of WCT Ghost-Mode Neutrinos.pdf",
+    "Papers/Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.pdf",
+    "Papers/Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC \u2260 NP_WCC Separation.pdf",
+    "Papers/Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero-Wave Invariance, Finite.pdf",
+    "Papers/Reyes - 2025 - Prediction & Protocol Ledger Long-Lived Harmonic State Induction in Photodiodes.pdf",
+    "Papers/Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe Superintelligence.pdf",
+    "Papers/Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Principle.pdf",
+    "Papers/Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.pdf",
+    "Papers/Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.pdf",
+    "Papers/Reyes - 2025 - The Classical P vs NP Problem is Mathematically and Physically Ill-Posed.pdf",
+    "Papers/Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass, Force, and Spacetime.pdf",
+    "Papers/Reyes - 2025 - Wave Confinement Theory Predicts the Koide Mass Relation A Curvature\u2013Harmonic Origin of Fermion Mas.pdf",
+    "Papers/Reyes - 2025 - WaveLock A Curvature-Locked One-Way Function Based on Nonlinear PDE Evolution.pdf",
+    "Papers/Reyes - 2026 - A Curvature-Induced Log-Periodic Deformation of C9(q 2) Wave Confinement Theory and the LHCb B 0 \u2192.pdf",
+    "Papers/Reyes - 2026 - Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List.pdf",
+    "Papers/Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B\u2070 \u2192 K\u2070 \u03bc\u207a\u03bc\u207b Candidate Spectra.pdf",
+    "Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf",
+    "Papers/Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.pdf",
+    "Papers/Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and Technical Note.pdf",
+    "Papers/archive/Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf",
+    "Papers/archive/Phase Flux.pdf",
+    "Papers/archive/Resonant Cavity of Vector Fields.pdf",
+    "Papers/archive/Rest Energy from Density.pdf",
+    "Papers/archive/Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.pdf",
+    "Papers/archive/Structure and Derivation of Physical Constants through Wave Confinement.pdf",
+    "Papers/archive/The_Geometry_Of_Resonance.pdf"
+  ],
+  "declaration_scan": "Heuristic lexical record only; not Lean environment enumeration. Local declarations, generated names, other constructors and signatures may be missed; private names are not kernel mangled. Marker flags include textual occurrences, not transitive dependencies. No per-declaration validation or novelty status inferred. All unreviewed and related-module-only rows remain open. Historical ledgers may be stale; existing-ledger-reference is not a verified coverage percentage."
+}
