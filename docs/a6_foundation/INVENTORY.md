@@ -1,6 +1,10 @@
 # A6 theorem and obstruction inventory
 
-## Current status
+## Strict binding update
+
+Start with [the current conclusions and dependency ledger](STRICT_BINDING.md) and [the supplement](manuscript/A6_STRICT_BINDING.pdf) ([source](manuscript/A6_STRICT_BINDING.tex)). In the unrestricted complex three-dimensional problem the new paper argument gives strict splitting and attainment at **all** strictly bound masses, excludes the spectral edge for every optimizer and extends the charge theorem. It also gives the cutoff criterion for every radius, a separate global conservative model and a sharp test of LHC 17. The underlying physical response, coefficients, normalization and clock remain underdetermined. This update supersedes the narrower ranges recorded below.
+
+## Status at 98c4aa6
 
 This section supersedes the verdicts below where they differ. The older text is kept unchanged as a record.
 

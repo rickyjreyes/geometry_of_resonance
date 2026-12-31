@@ -33,6 +33,11 @@ jobs:
         run: |
           python foundation_checks.py
           python threshold_certificate.py
+      - name: Verify the strict binding supplement and the equal-mass trial certificate
+        working-directory: docs/a6_foundation
+        run: |
+          python strict_checks.py | tee "$RUNNER_TEMP/strict_receipt.txt"
+          diff -u strict_receipt.txt "$RUNNER_TEMP/strict_receipt.txt"
       - run: python -m unittest derivations.test_s004_closure derivations.test_s004_illposedness
       - name: Check six standalone polynomial lemmas using the pinned Lean version
         working-directory: lean
@@ -50,3 +55,6 @@ jobs:
           lake env lean ../docs/a6_foundation/A6Foundation.lean | tee a6-axioms.log
           test "$(grep -c 'depends on axioms' a6-axioms.log)" -eq 14
           ! grep -E 'sorryAx|ofReduceBool' a6-axioms.log
+          lake env lean ../docs/a6_foundation/A6Strict.lean | tee a6-strict-axioms.log
+          test "$(grep -c 'depends on axioms' a6-strict-axioms.log)" -eq 6
+          ! grep -E 'sorryAx|ofReduceBool' a6-strict-axioms.log

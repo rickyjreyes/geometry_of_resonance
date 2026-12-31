@@ -1,5 +1,7 @@
 # Three-dimensional dilution thresholds and localized charged waves
 
+> [Supplement §5](manuscript/A6_STRICT_BINDING.pdf) extends the charge result to every strictly bound charge in the uncut complex problem. The first-crossing construction below still applies.
+
 > **Update.** The constant in (2) is now sharp, the threshold has an explicit two-sided bracket, and attainment holds on all of $(m_*,2m_*]$. See [existence and binding](EXISTENCE_AND_BINDING.md). The charge results below are unchanged.
 
 **PROVED** here means an analytical derivation submitted for review. The estimates use the exact reciprocal stiffness. No finite-volume observation or numerical threshold enters. We work on the full $H^2(\mathbb R^3;\mathbb C)$ with unit wave inertia and use [the preceding compactness theorem](COMPACTNESS_REVIEW.md), in particular its one-sided splitting lemma. We use the standard sphere extension theorem stated below.

@@ -1,5 +1,7 @@
 # Mathematical handoffs
 
+> Use the [updated dependency ledger](STRICT_BINDING.md) for Mass 34 and LHC 17. It tightens the multiplier and auxiliary energy tests and limits the conclusions that can be drawn from grid comparisons in this earlier record.
+
 Nothing here has been written to the other repositories. No measured mass or spectrum was used.
 
 ## Mass, [PR 34](https://github.com/rickyjreyes/mass/pull/34)

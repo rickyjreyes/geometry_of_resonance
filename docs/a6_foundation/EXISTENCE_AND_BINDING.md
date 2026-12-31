@@ -1,5 +1,7 @@
 # Existence, binding and fragmentation without a cutoff
 
+> [Subsequent proof](STRICT_BINDING.md) extends attainment to all strictly bound masses in the uncut complex three-dimensional problem and excludes the edge for each minimizer. Earlier, weaker results are retained below.
+
 Full proofs are in [the manuscript](manuscript/A6_ADMISSIBLE_THEORY.tex), §§4–7. They are written for independent review and have not had one. No result here uses a spectral cutoff.
 
 Notation: $q=1/(1+A)$, $\gamma=Aq^2-b/2$, $I(m)$ the infimum of $F$ at norm $m$, $J=I/m$. A mass is *bound* if $I(m)<-qm$, the value of a wave spread to nothing.

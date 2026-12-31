@@ -1,5 +1,7 @@
 # Admissible coefficient ledger
 
+> [Supplement §6](manuscript/A6_STRICT_BINDING.pdf) handles arbitrary positive Fourier ceilings and additional signs. In this earlier ledger the interval with a denominator b assumes b positive. The weak carrier criterion is unchanged for a ceiling retaining the weak shell, while the bulk optimum can already move if the ceiling excludes the dense carrier.
+
 Physical energy density: $\left(a_4+\dfrac{\kappa_r}{|\psi|^2+\delta^2}\right)|\Delta\psi|^2-a_2|\nabla\psi|^2+\dfrac{\beta_F}2|\psi|^4$, with $\delta>0$. Dimensionless numbers: $A=\kappa_r/(a_4\delta^2)$ and $b=4\beta_F\delta^2a_4/a_2^2$. Proofs: [manuscript](manuscript/A6_ADMISSIBLE_THEORY.tex), §3, §4, §7. Units: [earlier ledger](FOUNDATIONAL_COEFFICIENT_LEDGER.md).
 
 ## Conditions on the five coefficients

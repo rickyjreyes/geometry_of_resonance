@@ -1,5 +1,7 @@
 # Unresolved questions
 
+> [Later supplement](STRICT_BINDING.md) gives a proof excluding the edge for constrained minimizers and fragmentation at all strictly bound masses. It gives a global conservative law with a different inertia. The exact benchmark onset, monotonicity of the ratio, unrestricted shape and global regularity for the original time laws remain open. The list below is the historical record at 98c4aa6.
+
 | Question | What is known | What would settle it |
 |---|---|---|
 | Is $m_*=4/(\sqrt q\gamma)$ at moderate $A$? | Bracket 42–81.312 at $A=4,b=0.1$. Radial numerics give 81.31. False for large $A$ | A stability version of the sphere extension inequality, controlling the cubic cross term |

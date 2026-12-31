@@ -52,3 +52,19 @@ For real fields, $\operatorname{Im}\bar u\nabla u$ and $\operatorname{Im}\bar u\
 ## Relation to S004
 
 S004 comes from the second regularization, with spacetime rather than spatial derivatives. Its acceleration terms cause the obstruction proved in [PR 61](https://github.com/rickyjreyes/geometry_of_resonance/pull/61). The two theories share an ancestor and are not equivalent. S004_SCOPED_NO_GO_PROVED is unchanged.
+
+## Equation crosswalk by binary
+
+Manuscript dates and the dates Git received the files differ. These rows identify the scalar reciprocal action and the subsequent printed equation, both of which must be distinguished from the later spacetime action.
+
+| Richard J. Reyes manuscript date | Repository or source | Pages | Scalar action and printed field equation |
+|---|---|---|---|
+| 22 April 2025 | [2551290](https://github.com/rickyjreyes/geometry_of_resonance/tree/2551290b8c4ef8ba3602520878608e7d1cda279b) | 76 | (99), (103) |
+| 2 May 2025 | [2aef070](https://github.com/rickyjreyes/geometry_of_resonance/tree/2aef070e88ee97870d96d4bcf5332c1d211857d2) | 166 | (249), (253) |
+| 11 June 2025 | [Papers at f925c77](https://github.com/rickyjreyes/geometry_of_resonance/tree/f925c770737e1b81f8d788db8d42cf82fedbde37/Papers), added 3 June 2026 | 298 | (418), (422). Here (429) is a different action |
+| 3 October 2025 | [archive](../../Papers/archive/The_Geometry_Of_Resonance.pdf), present in the November repository update | 313 | (429), (433) |
+| 22 March 2026 | P01 author revision, [DOI 10.5281/zenodo.15644222](https://doi.org/10.5281/zenodo.15644222) | See [source ledger](../../audit/cross_paper/SOURCE_LEDGER.json) | Appendix C.1 (429), (433) |
+
+See [source hashes](sources.sha256) and the [revision chronology](WCT_ACTION_CHRONOLOGY.md). This identifies the preserved texts and the checked revision, without assuming a DOI landing page serves byte-identical historical uploads. The June-labelled binary alone does not date every included addition to June. No unpublished version is inferred.
+
+The [supplement §1](manuscript/A6_STRICT_BINDING.tex) sharpens the complex ambiguity. A term proportional to the squared imaginary part of the conjugate field times its Laplacian vanishes even on plane carriers, while a squared current generally changes their energies. This distinction corrects the blanket carrier statement in the earlier manuscript. On the restricted class of local quadratic Laplacian forms with phase and conjugation symmetry, equality of the parallel and perpendicular coefficients suffices to select the modulus prescription.

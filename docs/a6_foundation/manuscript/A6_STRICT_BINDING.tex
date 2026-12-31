@@ -1,0 +1,809 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{(#1,#2)_2}
+\title{Strict binding and a global conservative evolution\\for the three-dimensional A6 functional}
+\author{Geometry of Resonance research notes\\Supplement to Richard J. Reyes's A6 investigation}
+\date{December 2026 \quad Draft for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude the spectral edge for constrained minimizers by a phase choice
+in a family of shell tests. The complex characteristic set then detects an
+interaction between any two minimizers. Even after the mass correction,
+some relative phase, translation and choice of conjugation lower their
+combined energy. This gives compactness throughout the strictly bound
+regime. We construct a separate positive kinetic energy giving a global
+flow with the same strictly bound charge minimizers as the unit-inertia
+wave. These results concern a specified complex functional. They neither
+select it from real scalar data nor repair the S004 action.
+\end{abstract}
+
+
+\section{What the historical equations determine}
+In Richard J. Reyes's April 2025 manuscript \cite{GOR}, substituting
+$W=-\Delta\psi/\psi$ in the product $W\psi$ of (88) gives just
+$-\Delta\psi$ away from nodes, with the same expression as its
+continuous extension. Equation (99) is a separate premise. For real
+$\psi$ it adds $\alpha(\Delta\psi)^2/D$, $D=\psi^2+\varepsilon$, to a
+standard real scalar Lagrangian. Varying this term twice by parts in
+space gives
+\[
+ \Box\psi+m_0^2\psi+\lambda_0\psi^3
+ =2\alpha\left[\Delta\left(\frac{\Delta\psi}{D}\right)
+       -\frac{\psi(\Delta\psi)^2}{D^2}\right].
+\]
+The second-jet term in the variational derivative is essential. The
+coefficient of $\alpha\psi(\Delta\psi)^2/D^2$ after expansion is $-6$,
+and there are gradient terms missing in the printed (103).
+The reciprocal dependence on real density thus has an independent
+historical source. In the static energy the coefficient is $-\alpha$,
+the gradient sign is positive, the bare fourth-order stiffness vanishes
+and there is no prescribed complex norm. With $\alpha>0$ even at fixed
+mass, bounded-amplitude rapidly oscillating real test fields on a
+fixed patch drive the energy to $-\infty$. With $\alpha<0$ the weak
+symbol is minimized at zero wavenumber.
+
+In P09 \cite{P09}, inserting the positive modulus quotient of Sec.~3
+into (8)--(10) gives precisely the static A6 integrand
+\[
+ \left(a_4+\frac{\kappa_r}{|\psi|^2+\delta_0^2}\right)|\Delta\psi|^2
+ -a_2|\nabla\psi|^2+\frac{\beta_F}2|\psi|^4,\qquad
+ M_N=\int|\psi|^2.
+\]
+The identification is termwise with the spectral manuscript's (43)
+\cite{spectral}. It does not identify the subsequent wave law.
+For positive coefficients put $k_s^2=a_2/(2a_4)$,
+$x=k_s x_{\rm phys}$, $\psi=\delta_0 u$.
+Then $F_{\rm phys}=a_4\delta_0^2 k_s F$,
+$M_N=\delta_0^2 k_s^{-3}M$,
+$A=\kappa_r/(a_4\delta_0^2)$ and
+$b=4\beta_F\delta_0^2a_4/a_2^2$.
+In particular the whole weak symbol selects $k_s\sqrt q$, whereas
+$k_s$ minimizes only the bare polynomial. The bound regime below is
+equivalently $2\beta_F(a_4\delta_0^2+\kappa_r)^2<\kappa_r a_2^2$.
+
+\paragraph{A non-identifiability test.}
+At fixed $u\ne0$ the real pair representing $\Delta u$ has a component
+parallel to $u$ and one perpendicular to it. Invariance under simultaneous
+phase rotation and conjugation eliminates the mixed term in a quadratic
+form on this pair, since reflection fixing $u$ reverses just the
+perpendicular component. Real data fix only the parallel eigenvalue.
+For every $\xi\ge0$ one may add
+\[
+ \xi\frac{(\im\bar u\Delta u)^2}{(1+|u|^2)^3}.
+\]
+This smooth expression preserves the stated symmetries, vanishes with
+its first variation on every real field and every single plane carrier,
+and leaves the vacuum quadratic part unchanged. Yet it has mean
+$\xi a^2/16$ on $u=e^{ia\sin x}$ on a circle. Thus even perfect
+carrier-energy data and the original real action cannot determine the
+complex response. Within the no-other-jets quadratic ansatz, equality
+of the two eigenvalues is sufficient to select the modulus lift. The
+bare stiffness, sign change and normalization remain separate inputs.
+In particular the orbit of physical coefficients with fixed $A,b$
+contains arbitrary positive choices of $a_4,a_2,\delta_0$ upon solving
+for $\kappa_r,\beta_F$. The length and norm units therefore remain free.
+Conjugation reverses winding at the same energy. The unconstrained
+complex norm sphere also contains paths through loop zeros (smoothly
+interpolate to a remote compact profile, avoiding the zero vector and
+renormalize). It carries no imposed nonzero winding sector.
+
+\paragraph{Scope of the obstruction.}
+For the regular S004 member \cite{S004}, with the physical overall sign
+and $w_0=\rho/(\rho+\epsilon^2 e^{-2\alpha\rho})^2>0$, the acceleration
+Hessian is $-2\kappa w_0 I_2$. At $s=|k|^2$ its normalized leading symbol
+is
+\[
+ \kappa\left(\omega^2-s-\frac{\gamma_0 s}{2\kappa}\right)^2+
+ \left(\theta-\frac{\gamma_0^2}{4\kappa}\right)s^2 .
+\]
+We keep $\kappa>0$, $4\kappa\theta>\gamma_0^2$ and the scoped spacetime
+ellipticity, ghost resonance and Sobolev ill-posedness results of
+\cite{S004}. The static restriction has a positive gradient term and
+stiffness proportional to $w_0$ vanishing at vacuum. Regular point
+transformations preserve acceleration rank by congruence. Static
+restriction and the separated low-pole expansion therefore supply no
+equivalence with the full A6 dynamics. No inference on singular field
+reductions or at rank-changing nodes is used here.
+
+\section{Statement and hypotheses}
+On $V=H^2(\R^3;\C)$ use real variations, $\ip uv=\re\int\bar uv$,
+$\rho=|u|^2$, $M=\int\rho$, $c(r)=1+A/(1+r)$ and
+\[
+ F=\int c(\rho)|\Delta u|^2-2|\nabla u|^2+\tfrac b2\rho^2,
+ \quad I(m)=\inf_{M=m} F,\quad q=(1+A)^{-1},\quad
+ \gamma=Aq^2-b/2 .
+\]
+Assume $A,b,\gamma>0$ throughout unless indicated. There is no box, hard
+cutoff, potential, prescribed symmetry or angular momentum. Set
+$m_*=\inf\{m>0:I(m)<-qm\}$. All assertions here are for this choice of
+density and admissible class. The real scalar problem has a different
+tangent space.
+
+\begin{theorem}\label{main}
+Every minimizer of positive mass has multiplier $\nu<-q$ in
+$F'(U)=\nu M'(U)$ and decays exponentially, as do its derivatives.
+For every $m>m_*$ the infimum is attained, every minimizing sequence
+is precompact modulo translations and
+\[
+ I(m)< I(s)+I(m-s)\qquad(0<s<m).
+\]
+Below $m_*$ there is no minimizer. At $m_*$ compactness fails whether
+or not an optimizer coexists with dilution.
+\end{theorem}
+
+For orientation, the earlier manuscript \cite{A6} gives
+$4\sqrt q/\gamma\le m_*\le 4/(\sqrt q\,\gamma)$. We need only positivity
+and finiteness. Indeed for $z=(\Delta+q)u$,
+\begin{equation}\label{crit}
+ F+qM=\norm z_2^2+A\int\frac{|z+q\rho u|^2}{1+\rho}-\gamma\int\rho^2,
+ \qquad \int\rho^2\le\frac M{4\sqrt q}\norm z_2^2 .
+\end{equation}
+The inequality is the spherical extension estimate in \cite{A6}, using
+\cite{Foschi}. Finiteness follows by cutting off a carrier at density
+$r>0$, squared frequency $1/c(r)$, with limiting cost
+$e(r)=-1/c(r)+br/2<-q$ for small $r$. Use an edge of fixed width on a
+ball of growing radius. In particular $e_s=\min_{r\ge0} e(r)<-q$ and
+$F\ge e_s M$ by completing the square in $\Delta u$.
+Dilute packets with carrier $\sqrt q$ and fixed mass give $I(m)\le-qm$.
+Separation of smooth compact approximants gives subadditivity, so $I+qm$
+is nonincreasing. The bound $F\ge\tfrac12\norm{\Delta u}_2^2-2M$ and
+amplitude rescaling give continuity of $I$ (at zero use the linear bounds).
+Thus strict advantage occurs precisely for $m>m_*$. If $\gamma\le0$
+with $A,b>0$, \eqref{crit} and the zero measure of the Fourier sphere
+exclude any positive-mass minimizer.
+
+\section{The multiplier at the spectral edge}
+For any attained mass $m$, adding dilute mass $d$ to
+$\sqrt{1-d/m}\,U$ gives
+$I(m)\le F(\sqrt{1-d/m}\,U)-qd$. Differentiation at $0+$ gives
+$\nu\le-q$. Write $\delta=-q-\nu$, $p(r)=r/(1+r)$,
+\[
+ B=F-\nu M=\ip{u}{Lu}+N,\quad L=(1+A)(\Delta+q)^2+\delta,
+ \quad N=\int-Ap(\rho)|\Delta u|^2+\tfrac b2\rho^2 .
+\]
+The Euler equation is
+\begin{equation}\label{EL}
+ LU=g_U=A\Delta(p(\rho)\Delta U)+Ap'(\rho)|\Delta U|^2 U-b\rho U,
+ \qquad N'(U)[v]=-2\ip{g_U}v .
+\end{equation}
+In particular the Hessian of $B$ is nonnegative on $\ip Uv=0$,
+by differentiating a normalized curve. Both functionals are smooth
+on $V$ by $H^2\hookrightarrow L^\infty$.
+
+\paragraph{Regularity used below.}
+Put $P=c(\rho)\Delta U$. Then
+$\Delta P=-2\Delta U+(\nu-b\rho-c'(\rho)|\Delta U|^2)U$.
+Initially the right side is locally $L^1$ with uniformly bounded unit-ball
+norms tending to zero at infinity. The Newton potential on a larger ball
+and interior bounds for the harmonic remainder give $P\in L^{8/3}$
+locally with the same uniformity and decay, since $1/|x|$ is locally
+$L^{8/3}$. Then $\Delta U=P/c$ and the right side for $\Delta P$ is in
+$L^{4/3}$ locally. Interior $W^{2,4/3}$ gives $P\in L^{12}$ locally.
+One more step gives $W^{2,6}$ locally for the pair and ordinary elliptic
+bootstrap gives smoothness and decay of all jets. All these estimates
+use finitely many nested balls for any fixed derivative order. Expanding
+$\Delta(c\Delta U)$ now writes $\Delta^2 U$ as a linear combination
+of derivatives through order three of the real pair, with smooth
+bounded coefficients and bounded derivatives (freeze factors at $U$).
+Rescaling the interior elliptic estimate to $0<d\le1$ gives, for each $j$,
+\begin{equation}\label{loc}
+ \norm U_{H^j(B_d(x))}\le C_j d^{-K_j}\norm U_{L^2(B_{2d}(x))}.
+\end{equation}
+In particular all these derivatives belong to $L^2$. For a positive
+weight of log-gradient at most one, a unit-ball covering gives the
+corresponding weighted estimate with constant independent of the weight.
+
+\begin{lemma}\label{dec}
+For some $t>0$, $S(t)=\norm{e^{t|x|}U}_2<\infty$, even if $\delta=0$.
+\end{lemma}
+\begin{proof}
+For $\delta>0$, $\ip v{Lv}\ge c_\delta\norm v_{H^2}^2$ by its symbol.
+Use $w=\exp(tR\chi(\langle x\rangle/R))$, where $\chi$ is smooth,
+equal to the identity below one and constant beyond two, $R\ge1$.
+Testing \eqref{EL} by $w^2 U$ gives $\ip{wU}{L(wU)}$ up to
+$Ct\norm{wU}_{H^2}^2$ by the product rule, since
+$|\partial^j w|\le Ct w$ for orders one and two and $t\le1$.
+On the right, integrate the outer Laplacian onto $w^2U$.
+Outside a fixed ball the bound is $\epsilon\norm{wU}_{H^2}^2$ by
+decay of $U,\Delta U$, with a bounded interior contribution independent
+of $R$. Absorb and apply Fatou.
+
+Suppose now $\delta=0$. The following adapts the flat-interval argument
+of \cite{A6} to a single constrained minimum. For a spherical wave
+$\phi=j_l(\sqrt q\,r)Y_{lm}$ take a smooth radial cutoff $\chi_R$
+on the scale $R$, equal to one on $B_R$ and zero outside $B_{2R}$.
+Choose a constant phase $\theta_R$ so that
+$v_R=e^{i\theta_R}\chi_R\phi$ obeys $\ip U{v_R}=0$.
+This works even if the overlap is zero.
+Since $\Delta\phi=-q\phi$ and $\phi,\nabla\phi=O(1/r)$ at infinity,
+$\norm{(\Delta+q)v_R}_2^2=O(1/R)$. Pass to a converging subsequence of
+phases. The half second variation of $N$ converges by domination by
+$C_\phi(|U|^2+|\Delta U|^2)$.
+
+For $v=e^{i\theta}\phi$ replace $\Delta U$ in that integrand by $-qU$.
+Along this jet line the nonlinear density is
+$n(r)=-\gamma r^2+Aq^2r^3/(1+r)$ at $r=|U+\tau v|^2$.
+Its half second derivative is
+$n'(\rho)|v|^2+2n''(\rho)(\re\bar Uv)^2$.
+For small $\rho$ the second term is nonpositive. Restoring
+$z=(\Delta+q)U$ costs at most
+$C(|U||z|+|z|^2)|v|^2$, by expanding $|\Delta U+\tau\Delta v|^2$
+and using bounded $p',p''$. Young's inequality gives a common
+phase-independent upper bound $W|\phi|^2$ with
+\[
+ W=-\gamma\rho+C|z|^2\quad\text{outside a fixed ball},\qquad W=C
+ \quad\text{inside}.
+\]
+Consequently $\int W|\phi|^2\ge0$ for each wave separately.
+No trace over two mutually perpendicular variations is required.
+
+Sum over the normalized harmonics and weight degree $l$ by
+$\beta_l=\min(e^{\alpha l},e^{\alpha(2J-l)})$. Thus $\int Ww_J\ge0$
+for $w_J=\sum_l(2l+1)\beta_l j_l(\sqrt q\,r)^2$.
+Each weight is bounded by $e^{\alpha J}$ using the addition formula.
+Differentiating gives
+$w_J'=2\sqrt q\sum_{l\ge1}l(\beta_l-\beta_{l-1})j_l j_{l-1}$.
+Thus $|w_J'|\le\epsilon w_J$ by $2ab\le a^2+b^2$, where
+$\epsilon=2\sqrt q\sinh(\alpha/2)$. The increasing limit is locally
+bounded by the factorial decay in $l$. It dominates
+$\sinh(\epsilon r)/(\epsilon r)$ by the spherical Bessel addition
+formula \cite{NIST} at $\cosh\alpha$, since the Legendre integral representation
+gives $P_l(\cosh\alpha)\le e^{\alpha l}$. The continuation from
+$[-1,1]$ follows by local uniform convergence of that series.
+
+Test $(\Delta+q)z=qg_U$ by $w_JU$. Integrate once in each direction
+to bound $\int w_J|z|^2$ by
+\[
+ q\int w_J |U g_U|+\int|\nabla w_J|
+ (|z||\nabla U|+|U||\nabla z|).
+\]
+These integrations follow by truncation at infinity for each $J$.
+Outside $B_R$, $|g_U|\le o_R(1)\sum_{j\le4}|D^j U|$ by \eqref{EL}.
+Using \eqref{loc}, the last display is bounded by
+$C_R+C(\epsilon+o_R(1))\int w_J\rho$, uniformly in $J$ for fixed
+$\epsilon\le1$ (on compact sets use the limit weight at $\epsilon=1$).
+Choose $\epsilon$ small and $R$ large. Combining with $\int Ww_J\ge0$
+bounds $\int w_J\rho$ uniformly. Monotone convergence proves the claim.
+\end{proof}
+
+\section{A nonvanishing interaction}
+Use $\hat f(\zeta)=\int e^{-i\zeta\cdot x}f(x)\,dx$ and the open tube
+$T_t=\{|\im\zeta|<t\}$. The symbol and its first complex zero height are
+\[
+ D(\zeta)=(1+A)(\zeta\cdot\zeta-q)^2+\delta,\qquad
+ a=\sqrt{\frac{\sqrt{q^2+\delta/(1+A)}-q}{2}} .
+\]
+Here the dot product is bilinear. Write $\Sigma_\pm$ for
+$\zeta\cdot\zeta=q\pm i\sqrt{\delta/(1+A)}$.
+For each $t>a$ either sheet inside $T_t$ is a connected complex manifold.
+Indeed $\zeta=x+iy$ has $|x|^2=q+|y|^2$ and
+$2x\cdot y=\pm\sqrt{\delta/(1+A)}$. Cauchy--Schwarz gives
+$|y|\ge a$ and every radius in $[a,t)$ occurs. At fixed radius the
+pairs form one $SO(3)$ orbit. Representatives can be chosen continuously
+by fixing the direction of $x$ and taking the perpendicular part of $y$
+along a second axis. The gradient of the defining polynomial never
+vanishes on a sheet.
+
+\begin{lemma}\label{pole}
+For a nonzero solution of \eqref{EL} with $\delta\ge0$ and some exponential
+decay as in Lemma~\ref{dec}, one has $\delta>0$, $S(t)<\infty$ for $t<a$
+and $\hat g_U$ restricts to a nonzero holomorphic function on at least
+one sheet in $T_{2a}$ (nonzero means not identically zero).
+\end{lemma}
+\begin{proof}
+By \eqref{loc} on balls of radius $(1+t)^{-1}$ and Sobolev embedding,
+for $S(t)<\infty$ the weighted derivatives $e^{t|x|}D^jU$ have $L^2$
+and $L^\infty$ norms bounded by $C(1+t)^K S(t)$ for $j\le4$.
+Indeed the weight varies by a bounded factor on doubled balls and the
+rescaled estimates cost only powers of $1+t$. The terms of $g_U$ have
+at least three jet factors with any excess factors bounded. Thus
+\begin{equation}\label{cub}
+ \norm{e^{3t|x|}g_U}_2\le C(1+t)^K S(t)^3 .
+\end{equation}
+Consequently $\hat g_U$ is holomorphic on $T_{3t}$ and $D\hat U=\hat g_U$
+on $T_t$.
+
+We detail the quantitative division step. Suppose $\hat g_U/D$ extends
+holomorphically to $T_{3t}$. For $0<d\le1$, $|\im\zeta|\le3t-d$,
+the polynomial $D(\zeta+se_1)$ in $s$ has degree four with leading
+coefficient $1+A$. Choose a radius in $[d/4,d/2]$ at distance
+at least $d/64$ from all four root moduli. On that circle its modulus
+is at least $(1+A)(d/64)^4$. The maximum principle for the extended
+quotient and the submean inequality for $\hat g_U$ on complex balls
+of radius $d/4$ give
+\[
+ |\hat U(\zeta)|^2\le C_d\int_{B_{\C^3}(\zeta,d)}|\hat g_U|^2 .
+\]
+Integration over $\re\zeta$ and Plancherel bound the squared $L^2$ norm
+of each such slice by $C_d\norm{e^{3t|x|}g_U}_2^2$.
+The inverse transform on the slice $y$ is $e^{y\cdot x}U$.
+Indeed along $\tau y$ the Cauchy--Riemann equations give the
+distributional ODE $\partial_\tau f=(y\cdot x) f$ after inverse
+transform. Interior slice bounds justify distributional differentiation
+(or use Cauchy estimates on smaller tubes), and the equation can be
+solved on every compact set in $x$. Averaging over directions at
+$|y|=3t-d$ gives the weight $\sinh(2|y|r)/(2|y|r)$.
+It dominates a positive multiple of $e^{2t'r}$ for any $t'<3t-d$.
+In particular one can reach every $t'<3t$. For $t\ge2$, $d=1$,
+$t'=3t-2$, the loss in this comparison is at most $C(1+t)$
+by $\sinh s/s\ge c e^s/(1+s)$ for $s\ge0$.
+
+If $\delta=0$ the repeated sheet meets $T_t$. The numerator vanishes
+there to order two. By connectedness and the identity theorem its
+restriction vanishes throughout the sheet in $T_{3t}$. Divide by the
+local defining coordinate $\zeta\cdot\zeta-q$, then repeat to remove
+the second factor. The quotients agree off the sheet and thus glue.
+If $\delta>0$, one can first reach every rate $t<a$ by the same
+slice argument on smaller tubes free of zeros, advancing to any rate
+below $\min(3t,a)$ at each step. Thus $\hat g_U$ is holomorphic on
+$T_{3a}$. If it vanished on both sheets in $T_{2a}$, division would
+extend $\hat U$ there, giving decay at some rate greater than $a$.
+Thereafter each sheet already meets the smaller tube and the identity
+theorem permits division on each successive larger tube.
+
+In either removable case this iteration reaches all finite rates.
+By the quantitative estimate and \eqref{cub},
+$S(3t-2)\le C(1+t)^K S(t)^3$ for $t\ge2$ after increasing $K$.
+Along $t_j=1+3^j$, summing the logarithmic recurrence divided by
+$3^{j+1}$ gives $\log S(t_j)\le C_0 3^j$. This forces compact
+support, since the squared tail beyond $R>C_0$ is bounded by
+$e^{-2t_j R} S(t_j)^2$.
+
+For completeness no nonzero compact solution exists. The pair $Y=(U,P)$
+above satisfies $|\Delta Y|\le C|Y|$ by boundedness of the jets.
+For $Z=e^{\tau x_1}Y$ compactly supported in a fixed slab,
+\[
+ C^2\norm Z_2^2\ge\norm{(\Delta+\tau^2-2\tau\partial_1)Z}_2^2
+ =\norm{(\Delta+\tau^2)Z}_2^2+4\tau^2\norm{\partial_1 Z}_2^2.
+\]
+The mixed real integral vanishes by parts. The one-dimensional
+Poincar\'e inequality and $\tau\to\infty$ force $Y=0$. This proves
+both conclusions.
+\end{proof}
+
+\begin{lemma}\label{pair}
+If $U,V_1$ attain $I(m),I(n)$ with $m,n>0$, then $I(m+n)<I(m)+I(n)$.
+\end{lemma}
+\begin{proof}
+Under equality, transfer $d$ units of mass from one field to the other
+by amplitude rescaling and separate them at infinity. The sum of costs
+has a minimum at $d=0$ for both signs, so both multipliers agree.
+Use the same $B,L,\delta,a$ for both, with $a>0$ by the preceding lemmas.
+Take $V_2=V_1$ or $\overline{V_1}$, and $W=e^{i\theta}V_2(\cdot+y)$.
+For any $a/2<t<a$ and $|y|\to\infty$,
+\begin{align}
+ B(U+W)-B(U)-B(W)
+ &=-2\re(e^{i\theta}C(y))+O_t(e^{-2t|y|}),\label{interaction}\\
+ C(y)&=\int\overline{g_U(x)}V_2(x+y)\,dx .\notag
+\end{align}
+Indeed the quadratic cross term is $2\ip{g_U}W$.
+The two linear terms of $N$ each contribute $-2\ip{g_U}W$
+by \eqref{EL} and self-adjointness of $L$.
+For the density $f$ of $N$ and jets $X=(U,\Delta U)$, $Y=(W,\Delta W)$,
+\[
+ |f(X+Y)-f(X)-f(Y)-df(X)Y-df(Y)X|\le C |X|^2|Y|^2 .
+\]
+This follows by integrating two derivatives in each variable of
+$f(sX+rY)$ on the unit square with Taylor remainders, using vanishing
+through degree three at zero and bounded fourth derivatives on bounded
+sets. Use the pointwise estimates at any $t'\in(t,a)$ and
+$|x|+|x+y|\ge |y|$ to absorb the remaining integrable exponential.
+All constants are uniform in phase.
+
+The mass adjustment factor $\sqrt{(m+n)/M(U+W)}$ differs from one
+by $O_t(e^{-t|y|})$. The radial derivative of $B$ at the sum is
+$O_t(e^{-t|y|})$ as each separate derivative is zero and the mixed
+terms are bounded by integrals of products of the two jets through
+order two (including gradients). The second derivative is bounded.
+Thus normalization changes \eqref{interaction} by $O_t(e^{-2t|y|})$.
+Equality of infima would require the corrected difference to be
+nonnegative for every phase. Maximizing the real part forces
+$|C(y)|\le C_t e^{-2t|y|}$ for either choice of $V_2$.
+
+Now $\hat C$ is holomorphic on $T_{2t}$. On real frequencies and hence
+throughout that tube,
+\[
+ D\hat C=\hat g_U^\#\,\hat g_{V_2},\qquad
+ H^\#(\zeta)=\overline{H(\bar\zeta)}.
+\]
+Here the real-frequency identity follows by Fubini and \eqref{EL}.
+The left side vanishes on both sheets. The first factor on the right
+is nonzero on some sheet by Lemma~\ref{pole} and connectedness.
+Conjugation of $V_1$ replaces $\hat g_{V_1}(\zeta)$ by
+$\overline{\hat g_{V_1}(-\bar\zeta)}$, interchanging the sheets.
+Choose $V_2$ to make the second factor nonzero on the same sheet.
+Two holomorphic functions neither identically zero on this connected
+manifold cannot have identically zero product. This contradiction
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemmas~\ref{dec} and \ref{pole} give $\nu<-q$. An optimizer below
+$m_*$ would beat dilution upon adding a small mass by rescaling,
+a contradiction. At $m_*$ a dilute sequence precludes compactness.
+
+For $m>m_*$ take a minimizing sequence. It is bounded in $H^2$ and
+cannot tend uniformly to zero by \eqref{crit}. Translate and pass to a
+weak limit $U\ne0$, locally uniformly and strongly in $H^1_{\rm loc}$.
+We recall the extraction argument from \cite{A6} to specify which
+semicontinuity is needed. Use smooth $\chi_R^2+\eta_R^2=1$ equal to
+$(1,0)$ inside $B_R$ and $(0,1)$ outside $B_{2R}$ for the pair,
+with derivatives $O(R^{-j})$. The sum of the two cut energies differs
+from $F(u_j)$ by at most
+$C(R^{-1}+\sup_{R\le|x|\le2R}|u_j|^2)$.
+Indeed derivatives hitting a cutoff cost $O(R^{-1})$ in $L^2$,
+and changing $c$ on the annulus costs at most the displayed supremum
+times a bounded squared norm. Pass to a lower limit on the inner piece
+by uniform convergence of its weight and weak lower semicontinuity.
+Bound the outer energy by $I$ at the remaining mass. Then let
+$R\to\infty$, using $U\in C_0$ and continuity of $I$. With $s=M(U)$
+this yields $I(m)\ge F(U)+I(m-s)\ge I(m)$, so $U$ attains $I(s)$.
+
+If $r=m-s>0$ is dilute, increase the mass of $U$ by $d<r$ and leave
+$r-d$ dilute. This improves the sum by $(\nu+q)d+o(d)<0$.
+If $I(r)<-qr$, the same extraction at $r$ supplies a second attained
+mass $v>0$ with $I(r)=I(v)+I(r-v)$. Lemma~\ref{pair} applied to
+$s,v$ and subadditivity contradict equality at $m$. Thus $s=m$.
+Strong $L^2$ convergence and the uniform bound give strong $H^1$ and
+uniform convergence by interpolation. The weighted Laplacian norms
+then converge with weight $c(|U|^2)\ge1$, giving strong $H^2$.
+Equality at any nontrivial split would produce two separated compactly
+supported near-minimizers carrying fixed positive masses with distance
+between supports tending to infinity, contradicting this compactness.
+\end{proof}
+In particular strict splitting needs no monotonicity of $J(m)=I(m)/m$.
+This proof gives neither that stronger ordering nor a value of $m_*$.
+
+\section{A distinct global conservative model}
+Fix $h>-e_s$, $H=F+hM$, $w=h-q>0$. First consider the unit-inertia
+energy $H(u)+\norm v_2^2$ and charge $Q=-2\ip{iu}v$.
+The velocity square gives, for $x=|Q|>0$,
+\[
+ E(x)=\min_{m>0}\big\{I(m)+hm+x^2/(4m)\big\}.
+\]
+The minimum exists by continuity and the lower bound
+$(h+e_s)m+x^2/(4m)$. Put $d(m)=-q-I(m)/m$.
+The strict charged regime $E(x)<\sqrt w\,x$ is exactly $x>x_*$, where
+\[
+ x_*=\inf_{m>m_*} 2m(\sqrt w-\sqrt{d(m)})>0 .
+\]
+Indeed for each bound mass the open interval between
+$2m(\sqrt w\pm\sqrt{d(m)})$ gives precisely strict advantage, and
+their union contains all centers, a connected unbounded ray. Also
+$d\le-q-e_s<w$. For $x>x_*$ every optimal mass exceeds $m_*$.
+Hence Theorem~\ref{main} supplies all these field minima.
+Charge splitting is strict as well. In case of equality for two
+positive subcharges, add their optimal masses and use
+$(x_1+x_2)^2/(m_1+m_2)\le x_1^2/m_1+x_2^2/m_2$.
+The sum mass would be optimal, violating strict mass splitting.
+For $0<x<x_*$ even a tie at a bound mass is impossible, and the
+only remaining scalar optimizer $x/(2\sqrt w)$ is below $m_*$.
+At $x=x_*$ dilute packets still preclude compactness.
+
+\paragraph{New kinetic postulate.}
+The following construction changes the inertia, including its dependence
+on the total norm. It is spatially nonlocal, in a preferred frame.
+Let $D_+$ be the Fourier multiplier $(|k|^2-K)_+$ with $K\ge q$,
+choose $0<\lambda w<1$ and
+$0<m_c<4\sqrt q(1-\lambda w)/\gamma$. Take a smooth $\eta$ valued
+in $[0,1]$, zero for $m\le m_c/2$ and one for $m\ge m_c$.
+Define a real metric on $V$ by
+\begin{align*}
+ S_u v&=v-\eta(M)\,\frac{\ip{iu}v}{M}\,iu,\\
+ g_u(v,z)&=\ip vz+\lambda\ip{D_+S_u v}{D_+S_u z},\\
+ \mathcal L(u,v)&=g_u(v,v)-H(u),\qquad v=u_t .
+\end{align*}
+Set $S_0=1$. This is one example, with freely chosen parameters. It
+contains no acceleration, and no limit or truncation of the regular
+S004 theory is asserted.
+
+\begin{theorem}\label{metric}
+This action gives a unique global flow on $V\times V$ with continuous
+dependence, conserved energy $\mathcal H=g_u(v,v)+H(u)$ and conserved
+charge $Q=-2g_u(iu,v)$. Its vacuum dispersion is
+\[
+ \omega^2(s)=\frac{w+(1+A)(s-q)^2}{1+\lambda(s-K)_+^2},
+ \qquad s=|k|^2 .
+\]
+Its minimum is at $s=q$. The fixed-charge infimum is exactly $E(x)$.
+For every $x>x_*$ the optimizer set at signed charge $Q$ is exactly
+that of the unit-inertia wave. It is compact modulo translations and
+orbitally stable as a set in $V\times V$.
+\end{theorem}
+\begin{proof}
+The map $u\mapsto g_u$ is smooth, with bounded derivatives on bounded
+balls. On each such ball $g_u(v,v)$ is uniformly equivalent to
+$\norm v_{H^2}^2$. Indeed $\norm v_2^2+\norm{D_+v}_2^2$ is equivalent
+to that norm squared, and
+$\norm{D_+(v-S_uv)}_2\le\eta(M)\norm{D_+u}_2\norm v_2/\sqrt M$
+where the correction is active. The Euler equation is
+\[
+ g_u(v_t,z)=-H'(u)[z]/2-g'_u[v](v,z)+g'_u[z](v,v)/2 .
+\]
+Here the bracket is the base point derivative. Inversion by coercivity
+makes this a smooth ordinary differential equation on $V^2$, with
+bounded derivatives on bounded sets. Testing by $v$ proves energy
+conservation. Testing by $iu$ and differentiating the simultaneous
+phase invariance of the metric proves charge conservation.
+The margin $H\ge(h+e_s)M$ controls $M$, then the coercive bound
+for $F$ controls $\norm u_{H^2}$, and metric equivalence controls
+$\norm v_{H^2}$. Picard continuation works in both time directions.
+The displayed symbol follows at zero. Since $(s-K)_+^2\le(s-q)^2$
+and $\lambda w<1<1+A$, the minimum is strict in $s$.
+The dispersion is exactly the unit-inertia one for $s\le K$.
+This gives no finite propagation assertion.
+
+Let $T=g_u(iu,iu)=M+\lambda(1-\eta(M))^2\norm{D_+u}_2^2$ for $M>0$.
+At fixed signed charge,
+\[
+ \mathcal H=H+\frac{x^2}{4T}
+ +g_u\left(v+\frac{Qiu}{2T},v+\frac{Qiu}{2T}\right).
+\]
+For $M\le m_c$, \eqref{crit} gives
+\[
+ H\ge wM+\left(1-\frac{\gamma M}{4\sqrt q}\right)
+ \norm{(\Delta+q)u}_2^2\ge wT .
+\]
+Thus these masses cannot improve on $\sqrt w\,x$.
+For $M\ge m_c$, $T=M$. Also $m_c<m_*$, so strict optima for
+the unit wave lie in the unchanged regime. In the dilute regime,
+packets at mass $x/(2\sqrt w)$ with $\norm{(\Delta+q)u}_2\to0$
+have $T\to M$, giving the same infimum. This proves the equality
+of values and the optimizer statement. Each strict optimum follows
+$u(t)=e^{-iQt/(2M)}U$. Indeed $G(U)+hU=(Q/(2M))^2 U$ by varying
+the reduced energy, where $F'(U)[z]=2\ip{G(U)}z$ in duality.
+The added kinetic square and its first variations vanish on that orbit.
+
+For charges tending to $Q$ and energies tending to $E(x)<\sqrt w\,x$,
+the masses eventually exceed $m_c$ and are bounded. After a subsequence
+they converge to a scalar optimal mass. The excess $F-I(M)$ and the
+velocity square both tend to zero by continuity. Rescale the fields to
+the limiting mass with $o(1)$ energy error, use Theorem~\ref{main}
+and uniform metric equivalence to obtain strong convergence modulo common
+translations in $V^2$. If stability failed, hypothetical exit states
+from initial data approaching the full optimizer set would have precisely
+these limiting invariants, contradicting compactness. Energy and charge
+are uniformly continuous on the relevant bounded sets.
+\end{proof}
+
+This model exhibits conservative global dynamics without importing a
+physical clock. Its velocity space is $H^2$, its norm dependence couples
+distant fields, and its high-frequency dispersion differs from the unit
+wave. It does not establish global regularity of the original unit wave
+or the first-order phase law. The proof does give compactness in
+$H^2\times L^2$ for the unit wave's strict charge minimization problem,
+by the same square with $T=M$. The corresponding stability assertion
+for general nearby unit-wave solutions extends only over their
+conservative lifespans.
+
+\section{Cutoffs, sign boundaries and neutral waves}
+
+\paragraph{All positive Fourier radii.}
+For $A,b>0$, impose Fourier support $|k|^2\le K$ on $\R^3$, $K>0$.
+Here $K$ is a hard ceiling, unrelated to the inertia parameter.
+Set $\beta=b/2$, $p_0=\min(K,q)$ and
+$\ell=(1+A)p_0^2-2p_0$. The dilute infimum per mass is $\ell$, by
+packets approaching the minimizing sphere from inside. Write $I_K$
+for the constrained infimum.
+
+\begin{proposition}
+There is strict advantage over dilution for some mass exactly when
+$\beta<A p_0^2$. In that case put
+\[
+ s=\min(K,1-\sqrt{A\beta}),\qquad R=s\sqrt{A/\beta}-1.
+\]
+Otherwise set $s=p_0,R=0$. In both cases
+$\inf_{m>0} I_K(m)/m=e_K=c(R)s^2-2s+\beta R$.
+At every first crossing of a level strictly between $e_K$ and $\ell$
+there is attainment and compactness modulo translations. The same holds
+in an open neighborhood of each crossing.
+\end{proposition}
+\begin{proof}
+Put $t=s/(1+R)$, $g=1-s-At$, $d=\beta-At^2$. Then $g,d,R\ge0$,
+$g(K-s)=dR=0$ and $e_K=s^2-2s+2Ast-At^2$. Direct expansion gives
+\begin{align*}
+ F-e_KM={}&\norm{(\Delta+s)u}_2^2
+ +A\int\frac{|\Delta u+t(1+\rho)u|^2}{1+\rho}\\
+ &+2g(sM-\norm{\nabla u}_2^2)+d\int\rho^2 .
+\end{align*}
+The right side is nonnegative and vanishes only for zero in $L^2$.
+For $\beta<Ap_0^2$ even holding the frequency at $p_0$ gives a
+negative derivative in density at zero. To realize a positive-density
+carrier as a limit, first fix its frequency strictly inside the ball.
+Use a plateau of radius $L$ and fixed transition width, then a smooth
+Fourier multiplier supported in the ball and one near the carrier.
+The squared rejected $H^2$ norm is $O(L^2)$ by the first two envelope
+derivative bounds in Fourier space. Both fields and Laplacians are
+uniformly bounded by convolution. Cauchy--Schwarz thus changes the
+energy by $O(L^{5/2})=o(L^3)$, also for the coefficient error since
+$c(|u|^2)$ is Lipschitz in $u$. Only then let the frequency approach
+the boundary. This also handles the exact equality $K=q$.
+
+Near minimizers have $\norm u_{H^2}^2=O(m)$ for error at most $m$.
+Thus $I_K(m)/m\to\ell$ at zero, and continuity and the trials give
+first crossings. At one such $m$ with ratio $l$, all smaller ratios
+are strictly larger, excluding every proper equality split.
+For extraction in the band subspace use weak limit $U$ and residual
+$u_j-U$ directly. Local strong $H^2$ convergence follows from the
+uniform $H^3$ bound. Outside a large ball the change in the residual
+weight is bounded by $C\sup|U|$ there. The cross term tends to zero
+by weak convergence and strong convergence of $c(|u_j|^2)\Delta U$
+in $L^2$. The lower order terms split by local convergence and the
+small $H^2$ tail of $U$. This proves extraction within the band,
+as nonvanishing follows from the strict inequality against $\ell$.
+Equality of a split would give noncompactness by distant translates,
+using Schwartz approximants supported in the interior in Fourier space.
+
+If equality splits approach a crossing, the smaller mass $r_j$ must
+tend to zero by continuity. Normalize trials on the larger piece
+of error $o(r_j)$ to mass $m$. By compactness they converge up to
+translation and subsequence to a minimizer. Its mass derivative
+along amplitude scaling is at most $l$ by left comparison with $ls$ at
+masses $s<m$. Scaling the original trials up by $r_j$ therefore
+costs at most $(l+o(1))r_j$, strictly less than $I_K(r_j)$.
+This proves openness.
+\end{proof}
+
+\paragraph{Removing the ceiling.}
+For each compact mass interval inside $(m_*,\infty)$ every sufficiently
+large ceiling gives strict splitting and compactness at \emph{all}
+masses in that interval. Indeed normalized Fourier projection and
+continuity give $I_K(m)\downarrow I(m)$. Convergence is locally uniform
+by monotonicity and continuity. If equality splits occurred along
+$K_j\to\infty$ with $m_j\to m$ in the interval, Theorem~\ref{main}
+forces the smaller mass $r_j\to0$. The larger trials of error $o(r_j)$
+rescaled to $m$ are now minimizing for the uncut problem, hence converge
+along a translated subsequence. Their limiting mass derivative is
+$\nu<-q$ by Theorem~\ref{main}. This contradicts equality as before,
+using $I_{K_j}(r_j)\ge I(r_j)=-qr_j$. The same rescaling shows convergence
+of band minimizers to the uncut minimizing set along such sequences.
+No uniform ceiling as $m$ approaches onset or infinity is claimed.
+No nonzero band-limited field can have positive exponential $L^2$ decay,
+since its Fourier transform would be real analytic and vanish on an
+open set. On a fixed torus compact embedding and lower semicontinuity
+give fixed-mass attainment directly. Dilution and the present splitting
+criterion concern infinite volume.
+
+\paragraph{Other quartic signs.}
+In the uniformly elliptic scaled family $A>-1$ with the negative
+gradient term fixed, the mass-wise statement extends further.
+For $A>0$, $b\le0$ all arguments of Theorem~\ref{main} still apply.
+Replace coercivity by interpolation
+$\norm u_4^4\le C m^{5/4}\norm{\Delta u}_2^{3/2}$ and Young's
+inequality at bounded mass. This also gives $H^2$ norm squared $O(m)$
+for near minimizers at small mass. The small positive density trial
+still works. For $-1<A\le0$, $b\ge0$ the quadratic dilute form is a
+lower bound with no nonzero optimizer. For $-1<A\le0$, $b<0$ there
+is strict advantage for large mass by any fixed nonzero test shape
+rescaled in amplitude. Small masses cannot bind by the lower bound
+$(1+A)\norm{(\Delta+q)u}_2^2+(b/2)\int\rho^2$ on $F+qM$
+and \eqref{crit}'s extension estimate. Here $J$ is strictly decreasing
+once below dilution. Indeed $F(\sqrt{\lambda}u)/\lambda$ is concave
+in $\lambda\ge0$ by the sign of $A$, with value at zero at least
+$-qM$ by continuous extension. Thus for $\lambda>1$,
+$J(\lambda m)+q\le\lambda(J(m)+q)$. Extraction yields compactness
+and left comparison gives $\nu\le J(m)<-q$ in the bound regime.
+These extensions concern constrained energies. For $b<0$ no constant
+offset makes the energy nonnegative at all masses.
+
+\paragraph{Opposite harmonics.}
+Let $U=f e^{in\phi}$, $V_-=f e^{-in\phi}$ with $n\ne0$ and $f$
+independent of the angle, for an axial or periodic symmetry with the
+usual full angular measure. Put $B_0(t)=(F+hM)(\sqrt t U)$.
+Then $U_\theta=U\cos\theta+V_-\sin\theta$ has the same mass and
+\[
+ \left.\partial_\theta^2 F(U_\theta)\right|_0=2B_0''(1).
+\]
+Indeed both density and squared Laplacian acquire the common factor
+$1+\sin(2\theta)\cos(2n\phi)$. The integrated gradient term stays
+constant by orthogonality, and the average of $\cos^2(2n\phi)$ is
+$1/2$. This is a necessary test whenever mixing the two harmonics
+is allowed. It does not impose fixed angular momentum.
+For $U=\sqrt3 e^{ix}$ on the $2\pi$ torus, $A=4,b=1/10,h=9/20$,
+$B_0'(1)=0$ and $B_0''(1)=-9/40$ per unit volume.
+The fixed-mass second derivative is $-9/20$. In the unit wave,
+the amplitude growth rate squared is $-2B_0''(1)/3=3/20$.
+The carrier is a saddle even on the norm sphere when both harmonics
+are available (positive directions follow at high frequency).
+It has infinite mass on $\R^3$.
+
+\section{Sharp auxiliary-field test for LHC 17}
+This separate finite-speed proposal \cite{LHC} changes the statics.
+Write $k=2+\alpha=1/\epsilon>2$, $y=\sqrt{1-2/k}$,
+$\sigma=k(1-y)=2/(1+y)$. For smooth decaying complex $u,W$, $W$
+a spatial vector, integration by parts gives
+\begin{align*}
+ &\int -2|\nabla u|^2+k|W-\nabla u|^2+c(\rho)|\operatorname{div}W|^2
+                 +h\rho+b\rho^2/2\\
+ &\quad=\int k|W-y\nabla u|^2+
+ c(\rho)|\operatorname{div}W+\sigma u/c(\rho)|^2
+ +\rho\big[h-\sigma^2/c(\rho)+b\rho/2\big].
+\end{align*}
+Indeed $ky^2=k-2$ and $ky+\sigma=k$. For $A,b>0$ the sharp threshold
+for nonnegativity over all masses is therefore
+\[
+ h_{\rm bulk}=\max_{r\ge0}\left(\frac{\sigma^2}{c(r)}-\frac{br}2\right)
+ =\begin{cases}
+ \sigma^2-\sigma\sqrt{2Ab}+b(1+A)/2,&b<2A\sigma^2 q^2,\\
+ \sigma^2 q,& b\ge2A\sigma^2 q^2 .
+ \end{cases}
+\]
+Differentiate to find the maximum. Necessity follows from cutoff
+carriers of fixed density $r>0$, $W=y\nabla u$ and squared frequency
+$\sigma/(yc(r))$ on the plateau. If the maximum is at zero use
+arbitrarily small positive $r$. A negative volume term dominates the
+surface cost, giving infimum $-\infty$ without a mass constraint.
+The same quadratic completion at $c(0)$ gives the vacuum floor
+$\sigma^2 q$. At $A=4,b=0.1,h=0.3625$ the vacuum clears that floor for
+$\epsilon=0.01,0.02,0.05$. Only $0.01$ clears the bulk threshold.
+An exact simultaneous witness for $k=50,20$ has density $4$, squared
+frequency $3/5$ and $W=(49/50)\nabla u$. Its interior energy per mass
+is at most $-3951/1250000$. This tests global positivity, independently
+of the observed persistence of a finite ring.
+
+\section{A certified trial comparison}
+The files \texttt{radial\_600.json} and \texttt{radial\_1200.json}
+give integer pairs at radii $j/8$ to radius $60$. Consecutive pairs
+$(a,b_1),(c_1,d)$ specify the cubic $P$ with coefficients in increasing
+order
+\[
+ (8a,\ b_1,\ 24(c_1-a)-2b_1-d,\ 16(a-c_1)+b_1+d).
+\]
+On a cell put $t=8r-j$, $B=(j+t)P$, $p=B''$ and write $\langle\cdot\rangle$
+for integration over $[0,1]$ summed over cells. With $J_0=\langle B^2\rangle$
+and $s=128m/(\pi J_0)$, $u=\sqrt s P$ extended by zero is a compact
+$C^1$ radial $H^2$ trial of exactly mass $m$. Its derivative at zero
+vanishes. At the benchmark coefficients, radial integration gives
+\[
+ \frac Fm=\frac{4096\langle p^2\rangle+128\langle Bp\rangle
+ +(s/20)\langle B^2P^2\rangle+16384\langle p^2/(1+sP^2)\rangle}{J_0}.
+\]
+The checker uses Machin's alternating series enclosure for $\pi$.
+It bounds $sP^2$ by cubic Bernstein control bounds for $P$ followed
+by interval squaring. On $x\in[x_0-r,x_0+r]\subset[0,\infty)$
+the quadratic Taylor polynomial of $1/(1+x)$ at $x_0$ has absolute
+error at most $r^3/((1+x_0)^3(1+x_0-r))$. Thus only exact polynomial
+moments and outward rational rounding are needed.
+The resulting lower bound for $F(u_{1200})-2F(u_{600})$ is
+$5732907/1250000>4$. Place the two smaller trials disjointly.
+This disproves global minimality of the specified larger trial.
+It compares neither exact radial infima nor unrestricted infima.
+
+\begin{thebibliography}{9}
+\bibitem{GOR} R.~J.~Reyes, \emph{The Geometry of Resonance},
+22 April 2025 manuscript, repository revision \texttt{2551290}.
+See also the March 2026 revision of
+\href{https://doi.org/10.5281/zenodo.15644222}{doi:10.5281/zenodo.15644222}.
+\bibitem{P09} R.~J.~Reyes, \emph{Mathematical Closure of the
+Curvature--Wavefield Equation}, revised 20 August 2026, Secs.~3--5.
+\bibitem{spectral} R.~J.~Reyes, \emph{WCT Spectral Scale Invariance},
+27 December 2026 manuscript, Eqs.~(43)--(45).
+\bibitem{S004} R.~J.~Reyes, Geometry of Resonance,
+\href{https://github.com/rickyjreyes/geometry_of_resonance/pull/61}{S004 scoped closure},
+revision \texttt{b770fd1}.
+\bibitem{A6} R.~J.~Reyes, \emph{Existence, binding and dynamical
+compatibility of the A6 confinement functional}, Geometry of Resonance,
+draft at revision \texttt{98c4aa6}, especially the critical estimate,
+extraction lemma and flat-interval theorem. See also
+\texttt{THREE\_DIMENSIONAL\_BINDING.md} for the scalar charge reduction.
+\bibitem{Foschi} D.~Foschi, Global maximizers for the sphere adjoint
+Fourier restriction inequality, \emph{J. Funct. Anal.} 268 (2015),
+690--702, \href{https://arxiv.org/abs/1310.2510}{arXiv:1310.2510}.
+\bibitem{LHC} R.~J.~Reyes, LHC, relativistic completion,
+\href{https://github.com/rickyjreyes/LHC/blob/700b1542f95cb58471b0ea3e3da276b61eb53cf1/first_principles/relativistic_completion/DERIVATION.md}{Sec.~5, Eq.~(5)}, revision \texttt{700b154}.
+\bibitem{NIST} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.60.E2}{Eq.~10.60.2}, spherical Bessel addition theorem.
+\end{thebibliography}
+\end{document}
