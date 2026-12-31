@@ -152,10 +152,118 @@ def metric():
     print("32 real-metric velocity square checks passed")
 
 
+def surface():
+    # For e(r) = -(1+r)/(1+A+r) + beta*r with beta=A/(1+A+R)^2.
+    A, R, r = sp.symbols("A R r", positive=True)
+    beta = A/(1+A+R)**2
+    def e(t):
+        return -(1+t)/(1+A+t)+beta*t
+    assert sp.cancel(e(r)-e(R)-beta*(r-R)**2/(1+A+r)) == 0
+    # Integrate the exact angular average for the C^2 cutoff plane wave.
+    # Only the upper bound uses this trial family.
+    R = sqrt(80)-5
+    s = 1-4/(5+R)
+    def plateau(L, order):
+        t, weights = np.polynomial.legendre.leggauss(order)
+        t, weights = (t+1)/2, weights/2
+        x = L+t
+        f = 1-10*t**3+15*t**4-6*t**5
+        df = -30*t**2*(1-t)**2
+        ddf = -60*t*(1-t)*(1-2*t)
+        rho = R*f**2
+        c = 1+4/(1+rho)
+        V = .05*rho*(rho-R)**2/(5+rho)
+        residual = R*c*((ddf+2*df/x+(1/c-s)*f)**2+4*s*df**2/3)
+        m = 4*np.pi*(R*L**3/3+weights@(x*x*rho))
+        excess = 4*np.pi*(weights@(x*x*(residual+V)))
+        return excess/m**(2/3)
+    for L in (10, 100, 1000, 10000):
+        a, b = plateau(L, 64), plateau(L, 128)
+        assert a > 0 and abs(a-b) < 1e-9*a
+        print(f"trial radius {L}: excess / M^(2/3) = {b:.7f}")
+    assert abs(plateau(1000, 64)/plateau(10000, 64)-1) < .001
+
+
+def conservative_flow():
+    """A mixed-mode Galerkin check, not a simulation of whole-space binding."""
+    from scipy.integrate import solve_ivp
+
+    modes = np.arange(-2, 3)
+    n = len(modes)
+    grid = np.exp(2j*np.pi*np.outer(np.arange(128)/128, modes))
+    J = np.kron([[0., -1.], [1., 0.]], np.eye(n))
+    I = np.eye(2*n)
+    D2 = np.diag(np.tile(np.maximum(modes**2-1, 0)**2, 2))
+    offset = .3625
+
+    def potential(u):
+        coeff = u[:n]+1j*u[n:]
+        a = grid@coeff
+        p = grid@(-modes**2*coeff)
+        rho = abs(a)**2
+        c = 1+4/(1+rho)
+        H = np.mean(c*abs(p)**2+2*(a.conj()*p).real+.05*rho**2+offset*rho)
+        g = (.1*rho+offset-4*abs(p)**2/(1+rho)**2)*a+2*p
+        grad = (grid.conj().T@g-modes**2*(grid.conj().T@(c*p)))/len(grid)
+        return H, np.r_[grad.real, grad.imag]
+
+    def metric_jet(u):
+        m, b = u@u, J@u
+        t = (m-5)/5
+        if t <= 0:
+            return I+D2, np.zeros((2*n, 2*n, 2*n))
+        if t < 1:
+            h = np.exp(-1/t)
+            eta = h/(h+np.exp(-1/(1-t)))
+            deta = eta*(1-eta)*(1/t**2+1/(1-t)**2)/5
+        else:
+            eta, deta = 1., 0.
+        w, dw = eta/m, (deta-eta/m)/m
+        S = I-w*np.outer(b, b)
+        dS = (-2*dw*u[:, None, None]*np.outer(b, b)
+              - w*(J.T[:, :, None]*b[None, None, :]+b[None, :, None]*J.T[:, None, :]))
+        return I+S@D2@S, dS@D2@S+S@D2@dS
+
+    def rhs(_, state):
+        u, v = np.split(state, 2)
+        _, G = potential(u)
+        g, dg = metric_jet(u)
+        force = -G-np.einsum("i,ijk,k->j", v, dg, v)+.5*np.einsum("j,ijk,k->i", v, dg, v)
+        return np.r_[v, np.linalg.solve(g, force)]
+
+    def conserved(state):
+        u, v = np.split(state, 2)
+        g, _ = metric_jet(u)
+        return np.array([potential(u)[0]+v@g@v, -2*(J@u)@g@v])
+
+    rng = np.random.default_rng(4096)
+    for mass in (3., 7.5, 14.):
+        u, v = rng.normal(size=(2, 2*n))
+        u *= sqrt(mass)/np.linalg.norm(u)
+        v = .2*v+.35*J@u
+        if mass < 5:
+            assert np.array_equal(metric_jet(u)[0], I+D2)
+        delta = 1e-6
+        plus, minus = u+delta*v, u-delta*v
+        numeric = (metric_jet(plus)[0]-metric_jet(minus)[0])/(2*delta)
+        exact = np.einsum("i,ijk->jk", v, metric_jet(u)[1])
+        assert np.max(abs(numeric-exact)) < 1e-7
+        assert abs((potential(plus)[0]-potential(minus)[0])/(2*delta)
+                   - 2*v@potential(u)[1]) < 1e-6
+        path = solve_ivp(rhs, [0, 2], np.r_[u, v], method="DOP853",
+                         rtol=2e-11, atol=1e-12, t_eval=np.linspace(0, 2, 81))
+        assert path.success
+        history = np.array([conserved(y) for y in path.y.T])
+        assert np.max(abs((history-history[0])/(1+abs(history[0])))) < 1e-8
+    print("3 mixed-mode flows passed derivative checks and energy and charge drift tests (< 1e-8)")
+
+
 if __name__ == "__main__":
     symbolic()
     medium()
     metric()
+    surface()
+    conservative_flow()
     gap = 1200*(certify(1200)[0]-certify(600)[1])
     assert gap > 4
     print(f"F(radial_1200) - 2 F(radial_600) >= {gap} > 4")

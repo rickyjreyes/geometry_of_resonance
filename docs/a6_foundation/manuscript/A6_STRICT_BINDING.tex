@@ -23,7 +23,9 @@ in a family of shell tests. The complex characteristic set then detects an
 interaction between any two minimizers. Even after the mass correction,
 some relative phase, translation and choice of conjugation lower their
 combined energy. This gives compactness throughout the strictly bound
-regime. We construct a separate positive kinetic energy giving a global
+regime. At large mass the excess above bulk energy has order $m^{2/3}$
+and almost all mass lies in regions locally close to plane waves.
+We construct a separate positive kinetic energy giving a global
 flow with the same strictly bound charge minimizers as the unit-inertia
 wave. These results concern a specified complex functional. They neither
 select it from real scalar data nor repair the S004 action.
@@ -781,6 +783,92 @@ $5732907/1250000>4$. Place the two smaller trials disjointly.
 This disproves global minimality of the specified larger trial.
 It compares neither exact radial infima nor unrestricted infima.
 
+\section{A bulk scale and an interface cost without a prescribed shape}
+Here again $A,b,\gamma>0$, $u\in H^2(\R^3;\C)$, no cutoff. Put
+$\beta=b/2$, $R=\sqrt{A/\beta}-1-A>0$ and $s=1/c(R)=1-\sqrt{A\beta}$.
+The preferred bulk density $R$ and squared wavenumber $s$ differ from
+the vacuum data. Write $\mathcal D=F-e_s M$.
+
+\begin{theorem}\label{surface}
+There are constants $C_2\ge C_1>0$ depending only on the coefficients
+such that for all sufficiently large $m$,
+\[
+ C_1 m^{2/3}\le I(m)-e_s m\le C_2 m^{2/3}.
+\]
+For any fields with $M=m$ and $\mathcal D=O(m^{2/3})$, the fractions
+of mass outside $|\rho-R|<\epsilon$ and Fourier mass outside
+$\big||k|^2-s\big|<\epsilon$ are each $O_\epsilon(m^{-1/3})$.
+Up to a fraction of mass of the same order, on unit cubes the fields
+are within $\epsilon$ in $H^2$ of a plane wave of modulus $\sqrt R$
+and squared wavenumber $s$. The wave may depend on the cube.
+\end{theorem}
+\begin{proof}
+Two exact identities are useful. With $P(r)=\beta r(r-R)^2/(1+A+r)$,
+\begin{align*}
+ \mathcal D
+ &=\int c(\rho)|\Delta u+u/c(\rho)|^2+P(\rho)\\
+ &=\norm{(\Delta+s)u}_2^2+
+ A\int \frac{|\Delta u+\sqrt{\beta/A}(1+\rho)u|^2}{1+\rho}.
+\end{align*}
+The first follows by subtracting the minimum of $e$, the second by
+expansion using $s+A\sqrt{\beta/A}=1$. Thus the integral of the
+nonnegative density
+$f=|(\Delta+s)u|^2+P(\rho)$ is at most $2\mathcal D$.
+Away from the specified density interval $P(\rho)\ge c_\epsilon\rho$.
+Plancherel gives the Fourier assertion directly.
+
+For the upper bound take $u=\sqrt R\,e^{i\sqrt s x_1}\chi(|x|-L)$
+with a smooth cutoff equal to one on the negative half-line and zero
+from one on. Its mass is $(4\pi/3)RL^3+O(L^2)$ and varies continuously
+through all large values. The first integral for $\mathcal D$ is
+supported on the transition layer with bounded integrand. This gives
+the upper estimate using trials only.
+
+For the reverse bound tile space by unit cubes $Q$ and write
+$d_Q=\int_{5Q} f$, using concentric dilations. The sum of the $d_Q$
+is at most a constant times $\mathcal D$. For each $\epsilon>0$
+there is $\eta>0$ such that $d_Q<\eta$ implies that on $3Q$ the field
+is $\epsilon$-close in $H^2$ and uniformly to zero or to one of the
+stated plane waves. To see this, translate a contrary sequence to
+one cube. Since $r\le C(1+P(r))$, its local mass is bounded. The
+interior Laplace estimate gives a uniform $H^2(4Q)$ bound. Compact
+embedding gives uniform convergence on a smaller cube containing $3Q$.
+The limit solves $(\Delta+s)u=0$ and takes only densities $0,R$.
+Connectedness makes the density constant. In the second case lift
+the phase locally. It is harmonic and has squared gradient $s$.
+The Laplacian of that constant equals twice the squared Hessian norm,
+so the phase is affine and these local gradients agree. Strong $H^2$
+convergence on $3Q$ now follows by applying the interior estimate
+to the difference with the limit. This proves the claim.
+
+Choose the tolerance small compared with $\sqrt R$ and call a cube
+occupied if $\int_Q\rho\ge R/2$. Every face between an occupied and
+an unoccupied cube requires $d_Q\ge\eta$ for its occupied cube,
+since both cubes lie in $3Q$. Cubes with $d_Q\ge\eta$ have total
+mass at most $C_\eta\mathcal D$, by $\int_Q\rho\le C(1+d_Q)$ and
+bounded overlap. On every other unoccupied cube $\rho<R/2$
+pointwise for sufficiently small tolerance, so its mass is bounded
+by $C\int_Q P(\rho)$. This proves the local plane-wave assertion
+by decreasing the tolerance if necessary.
+
+If $N$ is the number of occupied cubes, it is finite and
+$m\le C(N+\mathcal D)$. Their union has at most $C\mathcal D$
+boundary faces. The Euclidean isoperimetric inequality applied to this
+finite union of cubes bounds that number below by $c N^{2/3}$.
+Either $\mathcal D\ge c' m$ or $N\ge c' m$, giving the desired
+lower bound for $m\ge1$.
+\end{proof}
+
+In particular, for minimizers the union of occupied cubes has volume
+$m/R+O(m^{5/6})$. Indeed the mass outside is $O(m^{2/3})$ and on
+occupied cubes with $d_Q<\eta$ the potential controls
+$(\rho-R)^2$, so Cauchy--Schwarz bounds its integrated absolute
+deviation by $O(m^{5/6})$. The other occupied cubes have total mass
+and volume $O(m^{2/3})$. This gives a volume scale without fixing a
+boundary, common propagation direction, diameter, winding or limiting
+shape. The upper bound used a ball, while the lower bound and the
+concentration conclusions apply to arbitrary shapes.
+
 \begin{thebibliography}{9}
 \bibitem{GOR} R.~J.~Reyes, \emph{The Geometry of Resonance},
 22 April 2025 manuscript, repository revision \texttt{2551290}.
@@ -788,7 +876,7 @@ See also the March 2026 revision of
 \href{https://doi.org/10.5281/zenodo.15644222}{doi:10.5281/zenodo.15644222}.
 \bibitem{P09} R.~J.~Reyes, \emph{Mathematical Closure of the
 Curvature--Wavefield Equation}, revised 20 August 2026, Secs.~3--5.
-\bibitem{spectral} R.~J.~Reyes, \emph{WCT Spectral Scale Invariance},
+\bibitem{spectral} R.~J.~Reyes, \emph{Wave Confinement Theory, Spectral Scale Invariance from Elementary Particles to the Cosmos},
 27 December 2026 manuscript, Eqs.~(43)--(45).
 \bibitem{S004} R.~J.~Reyes, Geometry of Resonance,
 \href{https://github.com/rickyjreyes/geometry_of_resonance/pull/61}{S004 scoped closure},

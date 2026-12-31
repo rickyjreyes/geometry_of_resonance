@@ -21,6 +21,16 @@ For $A,b>0$ write $q=(1+A)^{-1}$, $\gamma=Aq^2-b/2$, $I(m)=\inf_{M=m} F$ and $m_
 
 At $A=4,b=0.1$ retain $42<m_*\le4/(\sqrt q\,\gamma)<81.312$. Neither exact onset nor strict decrease of $I(m)/m$ follows. The result does not require either claim. For $b=0$ the fixed-mass proof still works but the positive-density bulk optimum moves to infinity. The expression with division by $b$ for the coefficient interval assumes $b>0$. Other signs are treated in §6.
 
+## Geometry selected at large mass
+
+Section 9 gives an additional two-sided result for $A,b,\gamma>0$ in uncut space. For all large $m$ there are coefficient-dependent constants $0<C_1\le C_2$ with
+
+$$
+ C_1 m^{2/3}\le I(m)-e_s m\le C_2 m^{2/3}.
+$$
+
+Let $R=\sqrt{2A/b}-1-A$ and $s=1-\sqrt{Ab/2}$. At any fixed tolerance, only an $O(m^{-1/3})$ fraction of a minimizer's mass can lie away from density $R$ or, in Fourier space, away from squared wavenumber $s$. Almost all mass is on unit cubes where the field is close in $H^2$ to a constant-modulus plane wave. The orientation can vary. The occupied volume has leading term $m/R$. The proof uses two completed squares, compactness on a fixed cube and the isoperimetric inequality for a union of cubes. A ball is only an upper-bound trial. Neither a common direction nor a limiting shape is assumed or proved.
+
 ## Proof dependencies to check
 
 1. The old record argument is valid. A first level $l$ below dilution forces each smaller ratio to exceed $l$, so both pieces would cost too much. The endpoint-split step needs an amplitude derivative, as in [COMPACTNESS_REVIEW](COMPACTNESS_REVIEW.md). In the uncut case local weak convergence of the Laplacians does not give equality of weighted energies. The manuscript uses a one-sided estimate.
@@ -60,4 +70,6 @@ pdflatex manuscript/A6_STRICT_BINDING.tex
 * [Continuation](strict_continuation.py) follows real even periodic and real radial branches by normalized minimization and a bordered stationary Newton solve. The residual is $\|G-\nu u\|_2/\sqrt M$ in the chosen basis. The second residual reevaluates on twice as many modes without solving again. The radial variable is $\sqrt{4\pi}\,r u$ with a sine basis, regular center and Navier outer condition. This is independent of the earlier trials and ball-arithmetic proof.
 * At mass 1200 and radius 80 the doubled-mode residual falls from $5.55\,10^{-4}$ at 128 modes to $5.01\,10^{-12}$ at 512. At fixed resolution increasing the radius from 80 to 120 changes $F/M$ by about $4.34\,10^{-7}$. At periodic norm 12, lengths 64 and 128 differ by about $2.18\,10^{-4}$ despite small residuals. Neither check certifies a full-space critical point or minimizer.
 * The neutral torus wave $\sqrt3 e^{ix}$ at $h=9/20$ has amplitude curvature $-9/40$ per volume and constrained opposite-harmonic curvature $-9/20$, with amplitude growth squared $3/20$ for the unit wave. It is excluded from the whole-space admissible class.
+* The checker compares 64- and 128-point quadrature for a tapered carrier of radii 10 through 10000. The scaled excess approaches about 464.46 for this particular unit-width transition. This is an upper-bound trial, with no claim of an optimal interface coefficient.
+* For the new kinetic law the checker differentiates the metric and potential on a five-complex-mode periodic space and integrates the Euler equation from three initial norms. It tests the low-norm metric $I+D_+^2$ at unit penalty, the transition and the projected regime. It checks both finite differences and conservation at 81 times with $|\Delta X|/(1+|X(0)|)<10^{-8}$ for energy and charge. This is a finite-dimensional regression, independent of the global existence proof.
 * The six [Lean theorems](A6Strict.lean) check the no-remainder and strict-splitting implications, cutoff algebra, rational negative packet, charge floor and interaction inequality. Their only axioms are `propext`, `Classical.choice` and `Quot.sound`. Extraction, weighted decay, holomorphic continuation, interaction estimates and global PDE dynamics remain paper proofs.
