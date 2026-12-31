@@ -38,6 +38,12 @@ jobs:
         run: |
           python strict_checks.py | tee "$RUNNER_TEMP/strict_receipt.txt"
           diff -u strict_receipt.txt "$RUNNER_TEMP/strict_receipt.txt"
+      - name: Regression tests for the plane-wave and offset corrections, including the committed PDF
+        working-directory: docs/a6_foundation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m unittest -v test_corrections
       - run: python -m unittest derivations.test_s004_closure derivations.test_s004_illposedness
       - name: Check six standalone polynomial lemmas using the pinned Lean version
         working-directory: lean

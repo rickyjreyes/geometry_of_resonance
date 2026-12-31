@@ -33,10 +33,12 @@ None of these depends on a spectral cutoff, provided the cutoff retains the wave
 | Property | Condition | Type |
 |---|---|---|
 | Linearly stable vacuum | $h>q$ | Necessary and sufficient (strict gap) |
-| Nonnegative total energy | $h\ge-e_s=1-\sqrt{2Ab}+\tfrac b2(1+A)$ | Necessary and sufficient |
+| Total energy nonnegative **for every admissible field** | $h\ge-e_s=1-\sqrt{2Ab}+\tfrac b2(1+A)$ in the binding region, $h\ge q$ outside it | Necessary and sufficient |
 | A static neutral state can exist | $h\le w(A,b)=\sup_{r\ge0}\left[\dfrac{(1+r)^2}{(1+r)^2+A}-br\right]$ | Necessary |
 | A static neutral state is a local energy minimum | $b\int\rho^2\ge2A\int\rho\lvert\Delta U\rvert^2(1+\rho)^{-3}$ | Necessary |
 | A static neutral state is the absolute energy minimum | never | Obstructed |
+
+The second row is a property of the theory at offset $h$. It is not a condition on one state. A particular state can have positive energy at a smaller offset, where other fields have energy tending to $-\infty$. For a neutral stationary $U$ the state's own energy is $A\int\rho\lvert\Delta U\rvert^2(1+\rho)^{-2}-\tfrac b2\int\rho^2$.
 
 ## What stays free
 

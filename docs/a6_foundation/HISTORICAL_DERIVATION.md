@@ -40,7 +40,14 @@ With $a_4=0$ and $\alpha<0$ the quadratic symbol increases with $k$, so no wavel
 
 ## Complex extensions are not unique
 
-For real fields, $\operatorname{Im}\bar u\nabla u$ and $\operatorname{Im}\bar u\Delta u$ vanish. Any $f_1(\rho)|\operatorname{Im}\bar u\nabla u|^2+f_2(\rho)(\operatorname{Im}\bar u\Delta u)^2$ can be added without changing (99), and it changes carriers, currents and winding states. Data on real fields cannot settle $f_1,f_2$.
+For real fields, $\operatorname{Im}\bar u\nabla u$ and $\operatorname{Im}\bar u\Delta u$ vanish. Any $f_1(\rho)|\operatorname{Im}\bar u\nabla u|^2+f_2(\rho)(\operatorname{Im}\bar u\Delta u)^2$ can be added without changing (99). The two terms are not alike:
+
+| Added term | On a plane wave $\sqrt\rho\,e^{ik\cdot x}$ | On $e^{ia\sin x_1}$ |
+|---|---|---|
+| Current, $f_1(\rho)\lvert\operatorname{Im}\bar u\nabla u\rvert^2$ | Adds $f_1(\rho)\rho^2\lvert k\rvert^2$ | Nonzero |
+| Phase Laplacian, $f_2(\rho)(\operatorname{Im}\bar u\Delta u)^2$ | Zero, since $\Delta u=-\lvert k\rvert^2u$ | $f_2(1)\,a^2\sin^2x_1$ |
+
+Data on real fields cannot settle $f_1$ or $f_2$. Plane-wave energies constrain $f_1$ and say nothing about $f_2$. The complex extension is therefore not unique, even with both kinds of data.
 
 ## Does a principle select the P09 response?
 
@@ -67,4 +74,4 @@ Manuscript dates and the dates Git received the files differ. These rows identif
 
 See [source hashes](sources.sha256) and the [revision chronology](WCT_ACTION_CHRONOLOGY.md). This identifies the preserved texts and the checked revision, without assuming a DOI landing page serves byte-identical historical uploads. The June-labelled binary alone does not date every included addition to June. No unpublished version is inferred.
 
-The [supplement §1](manuscript/A6_STRICT_BINDING.tex) sharpens the complex ambiguity. A term proportional to the squared imaginary part of the conjugate field times its Laplacian vanishes even on plane carriers, while a squared current generally changes their energies. This distinction corrects the blanket carrier statement in the earlier manuscript. On the restricted class of local quadratic Laplacian forms with phase and conjugation symmetry, equality of the parallel and perpendicular coefficients suffices to select the modulus prescription.
+The [supplement §1](manuscript/A6_STRICT_BINDING.tex) sharpens the complex ambiguity. A term proportional to the squared imaginary part of the conjugate field times its Laplacian vanishes even on plane carriers, while a squared current generally changes their energies. This distinction corrected a blanket carrier statement in this file and in the earlier manuscript at 98c4aa6. Both now state it as above. On the restricted class of local quadratic Laplacian forms with phase and conjugation symmetry, equality of the parallel and perpendicular coefficients suffices to select the modulus prescription.

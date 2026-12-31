@@ -12,7 +12,7 @@
 | Lifetime of metastable rings | No barrier computed | Mountain-pass estimate or path calculation |
 | Global strong solutions of the phase and wave laws | Local, with continuation criteria | Energy-space theory for the density-weighted fourth-order term |
 | Values of $A$, $b$, units, inertia, offset | Open region only | An independent physical premise |
-| Selection of the complex extension | Infinite family | A premise about currents, not only real fields |
+| Selection of the complex extension | Infinite family | A premise that fixes both the current term and the phase-Laplacian term. Real fields and plane waves together do not fix the second |
 | Formal proof of the extension estimate, compactness, flat-piece theorem and flows | Paper proofs only | Lean formalization and external review |
 
 ## Items named in the brief but absent from the branch

@@ -260,7 +260,8 @@ theorem no_local_inertia {A h α β : ℝ} (hA : 0 < A) (hh : 0 < h) (hα : 0 �
   have h3 : 0 ≤ α / β := div_nonneg hα hβ.le
   nlinarith [sq_nonneg (α / β), mul_nonneg hA.le (sq_nonneg (α / β))]
 
-/-- The nonlocal inertia is positive exactly when the vacuum gap is. -/
+/-- A positive vacuum gap makes the nonlocal inertia positive. This concerns the kinetic term only.
+The full energy is nonnegative for every field under the stronger condition `h ≥ -e_s`. -/
 theorem nonlocal_inertia_pos {A h v μ s : ℝ} (hA : 0 < A) (hgap : 1 / (1 + A) < h) (hv : 0 < v)
     (hμ : 0 < μ) (hs : 0 ≤ s) : 0 < stiffness A h s / (v * (s + μ)) := by
   apply div_pos _ (by positivity)

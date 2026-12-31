@@ -7,7 +7,9 @@ ok  corrected Euler-Lagrange term of Eq. (99), all product-rule terms
 ok  printed Eq. (103) omits exactly the listed terms
 ok  the omitted terms do not vanish identically
 ok  phase-invariant additions vanish on real fields
-ok  they do not vanish on a carrier: |u|=1, k=1 gives current 1
+ok  on a plane wave the current term is k |u|^2 and changes the energy
+ok  on a plane wave the phase-Laplacian term Im conj(u) Lap u vanishes
+ok  it does not vanish on exp(i k sin x), so the complex response stays non-unique
 ok  |Lap u|^2 and (Re conj(u) Lap u)^2/|u|^2 agree on real fields only
 ok  excess over dilution in residual form
 ok  interpolated residual: the remainder is one square
@@ -27,11 +29,11 @@ ok  shell weight derivative identity, N=25
 ok  shell weight bound |w'| <= 2 kappa sinh(alpha/2) w, N=25
 ok  addition theorem at imaginary angle: exponential growth of the limiting weight
 ok  nu M - F = B - C1 = (4/3)(K - D)
-    neutral window at A=4, b=0.1: 0.355573 <= h <= 0.504151
-ok  Mass #34 offset lies in the window
+    A=4, b=0.1: energy nonnegative for all fields iff h >= 0.355573; any neutral state has h <= 0.504151
+ok  Mass #34 offset is above the all-field threshold and below the neutral-state bound
 ok  nonlocal inertia gives Klein-Gordon dispersion exactly
 ok  200 random positive pairs: reduced inertia >= reduced stiffness / top frequency^2
-29 checks passed
+31 checks passed
 
 ## python threshold_certificate.py
 Lower bounds: no nonzero field of mass <= m beats or ties dilution
